@@ -1,6 +1,6 @@
 name: External link check
 
-# Weekly scan of every http(s):// reference in the deployed HTML. Dead
+# Weekly scan of every http(s):// reference in the rendered HTML. Dead
 # external links are surfaced as workflow annotations — the job never
 # fails, since rate-limited / momentarily-down third parties are
 # common false positives. Treat findings as a triage queue, not a
@@ -19,31 +19,78 @@ on:
         required: false
         default: 'false'
 
+concurrency:
+  group: gobog-linkcheck
+  cancel-in-progress: true
+
 jobs:
   check:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout site configuration
+        uses: actions/checkout@v4
         with:
-          fetch-depth: 1
-
+          ref: master
+      - name: Read configuration
+        id: cfg
+        run: python3 scripts/render-config.py
+      - name: Require private source credential
+        env:
+          BLOG_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          if [ -z "$BLOG_TOKEN" ]; then
+            echo '::error::GH_PAT must have Contents: Read on the private sbraveyoung/blog repository.'
+            exit 1
+          fi
+      - name: Checkout private Markdown source
+        uses: actions/checkout@v4
+        with:
+          repository: sbraveyoung/blog
+          ref: master
+          path: _blog
+          token: ${{ secrets.GH_PAT }}
+          persist-credentials: false
+      - name: Checkout pinned gobog
+        uses: actions/checkout@v4
+        with:
+          repository: sbraveyoung/gobog
+          ref: ${{ steps.cfg.outputs.gobog_ref }}
+          path: _gobog
+          persist-credentials: false
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: _gobog/go.mod
+          cache-dependency-path: _gobog/go.sum
+      - name: Build renderer
+        working-directory: _gobog
+        run: |
+          mkdir -p ../_bin
+          go build -o ../_bin/gobog ./src
+      - name: Render public site
+        run: ./_bin/gobog -config _gobog.toml -export _dist
       - name: Find dead external links
         env:
           FATAL: ${{ github.event.inputs.fatal }}
         run: |
           set -u
-          # Collect unique http(s):// URLs from rendered HTML. Skip our
-          # own domain (covered by check-export.sh) and obvious local /
-          # placeholder hosts. Strip common trailing punctuation that
-          # leaks in from prose.
+          # Collect unique http(s):// URLs from primary rendered HTML (exclude
+          # __themes copies so URLs are checked once). Skip our own domain
+          # (covered by check-export.py) and obvious local/placeholder hosts.
           mapfile -t urls < <(
-            find . -name '*.html' -not -path './.git/*' -print0 \
+            find _dist -path '_dist/__themes' -prune -o -name '*.html' -print0 \
               | xargs -0 grep -hoE 'https?://[^"<>'\'' ]+' \
               | sed 's/[).,;!?]*$//' \
               | sort -u \
               | grep -Ev '://(sbrave\.cn|localhost|127\.0\.0\.1|example\.(com|org))'
           )
           total=${#urls[@]}
+          if [ "$total" -eq 0 ]; then
+            echo '::error::linkcheck found 0 external URLs in _dist; check export output'
+            exit 1
+          fi
           dead=0
           echo "linkcheck: scanning $total URLs"
           for url in "${urls[@]}"; do
@@ -51,7 +98,7 @@ jobs:
               -A 'gobog-linkcheck/1.0 (+https://sbrave.cn)' "$url" 2>/dev/null || echo "000")
             case "$code" in
               2*|3*) ;;
-              # 401/403 happen for sites that block scrapers; not really dead.
+              # 401/403/429 happen for sites that block scrapers; not really dead.
               401|403|429) echo "::notice::skipped (auth/rate-limit $code): $url" ;;
               *) echo "::warning::dead external link: $url ($code)"; dead=$((dead+1)) ;;
             esac

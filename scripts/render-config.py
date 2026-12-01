@@ -12,7 +12,7 @@ if not isinstance(ref,str) or not re.fullmatch('[0-9a-f]{40}',ref):
 def quote(value):
     if not isinstance(value,str): raise ValueError('Site metadata must be strings')
     return json.dumps(value,ensure_ascii=False)
-blog={k:cfg.get(k,default) for k,default in {'domain':'https://sbrave.cn','title':'sbraveyoung · 字里行间','subtitle':'阅读 · 实践 · 思考','description':'一个程序员的笔记本','author':'sbraveyoung','cname':''}.items()}
+blog={k:cfg.get(k,default) for k,default in {'domain':'https://sbrave.cn','title':'sbraveyoung · 字里行间','subtitle':'阅读 · 实践 · 思考','description':'一个程序员的笔记本','author':'sbraveyoung','cname':'','timezone':'Asia/Shanghai'}.items()}
 blog.update(theme='_gobog/themes/'+theme,source='_blog')
 lines=['[blog]']+[k+' = '+quote(v) for k,v in blog.items()]+['include_drafts = false','include_hidden = false','[http]','addr = ""','addrs = ""','[data]','dir = "_data"','[comments]']
 comments=cfg.get('comments',{})
