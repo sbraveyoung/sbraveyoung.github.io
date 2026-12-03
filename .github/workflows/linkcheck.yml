@@ -75,35 +75,77 @@ jobs:
         env:
           FATAL: ${{ github.event.inputs.fatal }}
         run: |
-          set -u
-          # Collect unique http(s):// URLs from primary rendered HTML (exclude
-          # __themes copies so URLs are checked once). Skip our own domain
-          # (covered by check-export.py) and obvious local/placeholder hosts.
-          mapfile -t urls < <(
-            find _dist -path '_dist/__themes' -prune -o -name '*.html' -print0 \
-              | xargs -0 grep -hoE 'https?://[^"<>'\'' ]+' \
-              | sed 's/[).,;!?]*$//' \
-              | sort -u \
-              | grep -Ev '://(sbrave\.cn|localhost|127\.0\.0\.1|example\.(com|org))'
-          )
-          total=${#urls[@]}
-          if [ "$total" -eq 0 ]; then
-            echo '::error::linkcheck found 0 external URLs in _dist; check export output'
-            exit 1
-          fi
-          dead=0
-          echo "linkcheck: scanning $total URLs"
-          for url in "${urls[@]}"; do
-            code=$(curl -ksS --max-time 15 -o /dev/null -w '%{http_code}' -L \
-              -A 'gobog-linkcheck/1.0 (+https://sbrave.cn)' "$url" 2>/dev/null || echo "000")
-            case "$code" in
-              2*|3*) ;;
-              # 401/403/429 happen for sites that block scrapers; not really dead.
-              401|403|429) echo "::notice::skipped (auth/rate-limit $code): $url" ;;
-              *) echo "::warning::dead external link: $url ($code)"; dead=$((dead+1)) ;;
-            esac
-          done
-          echo "linkcheck: total=$total dead=$dead"
-          if [ "${FATAL:-false}" = "true" ] && [ "$dead" -gt 0 ]; then
-            exit 1
-          fi
+          python3 - <<'PY'
+          import concurrent.futures, os, ssl, urllib.error, urllib.request
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlsplit
+
+          dist = Path("_dist")
+          skip_hosts = {"sbrave.cn", "localhost", "127.0.0.1", "example.com", "example.org"}
+
+          class LinkExtractor(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.skip_depth = 0
+                  self.urls = set()
+              def handle_starttag(self, tag, attrs):
+                  if tag in ("pre", "code", "script", "style"):
+                      self.skip_depth += 1
+                      return
+                  if self.skip_depth == 0 and tag == "a":
+                      for k, v in attrs:
+                          if k == "href" and v and v.startswith(("http://", "https://")):
+                              host = (urlsplit(v).hostname or "").lower()
+                              if host and host not in skip_hosts:
+                                  self.urls.add(v.split("#", 1)[0])
+              def handle_endtag(self, tag):
+                  if tag in ("pre", "code", "script", "style") and self.skip_depth > 0:
+                      self.skip_depth -= 1
+
+          urls = set()
+          for html in dist.rglob("*.html"):
+              if "__themes" in html.parts:
+                  continue
+              p = LinkExtractor()
+              p.feed(html.read_text(encoding="utf-8", errors="ignore"))
+              urls.update(p.urls)
+
+          urls = sorted(urls)
+          if not urls:
+              print("::error::linkcheck found 0 external <a> URLs in _dist")
+              raise SystemExit(1)
+
+          ctx = ssl.create_default_context()
+          def check(url):
+              for method in ("HEAD", "GET"):
+                  req = urllib.request.Request(url, method=method, headers={"User-Agent": "gobog-linkcheck/1.0 (+https://sbrave.cn)"})
+                  try:
+                      with urllib.request.urlopen(req, timeout=15, context=ctx) as resp:
+                          return url, resp.status, ""
+                  except urllib.error.HTTPError as exc:
+                      if method == "HEAD" and exc.code in (405, 501):
+                          continue
+                      return url, exc.code, ""
+                  except Exception as exc:
+                      if method == "HEAD":
+                          continue
+                      return url, 0, str(exc)
+              return url, 0, "unreachable"
+
+          dead = 0
+          print(f"linkcheck: scanning {len(urls)} URLs")
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+              for url, code, err in pool.map(check, urls):
+                  if 200 <= code < 400:
+                      continue
+                  if code in (401, 403, 429):
+                      print(f"::notice::skipped (auth/rate-limit {code}): {url}")
+                  else:
+                      detail = f"{code}" if code else err
+                      print(f"::warning::dead external link: {url} ({detail})")
+                      dead += 1
+          print(f"linkcheck: total={len(urls)} dead={dead}")
+          if os.environ.get("FATAL", "false") == "true" and dead > 0:
+              raise SystemExit(1)
+          PY
