@@ -1,0 +1,180 @@
+---
+import { getCollection } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import IconRss from "@/assets/icons/IconRss.svg";
+import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Socials from "@/components/Socials.astro";
+import Card from "@/components/Card.astro";
+import LinkButton from "@/components/LinkButton.astro";
+import { getSortedPosts } from "@/utils/getSortedPosts";
+import { useTranslations } from "@/i18n";
+import config from "@/config";
+
+const { site, socials, posts: postsConfig } = config;
+
+const locale = Astro.currentLocale ?? site.lang;
+const t = useTranslations(locale);
+
+const posts = await getCollection("posts");
+const sortedPosts = getSortedPosts(posts);
+const pinnedPosts = sortedPosts.filter(
+  ({ data }) => data.pin || data.featured
+);
+const recentPosts = sortedPosts.filter(
+  ({ data }) => !data.pin && !data.featured
+);
+const homePath = getRelativeLocaleUrl(locale, "");
+---
+
+<Layout>
+  <Header />
+  <main
+    id="main-content"
+    data-layout="index"
+    data-home-path={homePath}
+    class="app-layout my-1"
+  >
+    <section id="hero" class="border-border border-b pt-8 pb-6">
+      <div class="flex items-center gap-3">
+        <h1 class="my-3 inline-block text-3xl font-bold sm:my-5 sm:text-4xl">
+          {site.title}
+        </h1>
+        <a
+          target="_blank"
+          href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`}
+          class="inline-block"
+          aria-label="RSS Feed"
+          title="RSS 订阅"
+        >
+          <IconRss
+            width={20}
+            height={20}
+            class="stroke-accent scale-125 stroke-3 rtl:-rotate-90"
+          />
+          <span class="sr-only">RSS Feed</span>
+        </a>
+      </div>
+
+      {
+        site.subtitle && (
+          <p class="text-muted-foreground mb-2 text-base font-medium tracking-wide sm:text-lg">
+            {site.subtitle}
+          </p>
+        )
+      }
+
+      <p class="leading-relaxed">
+        {site.description}
+      </p>
+
+      {
+        socials.length > 0 && (
+          <div class="mt-4 flex max-sm:flex-col sm:items-center">
+            <div class="me-2 mb-1 whitespace-nowrap sm:mb-0">
+              {t.home.socialLinks}：
+            </div>
+            <Socials />
+          </div>
+        )
+      }
+    </section>
+
+    {
+      site.projects.length > 0 && (
+        <section id="projects" class="border-border border-b pt-10 pb-8">
+          <div class="mb-4 flex items-baseline justify-between">
+            <h2 class="text-2xl font-semibold tracking-wide">项目 · Projects</h2>
+          </div>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {site.projects.map(project => (
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group border-border hover:border-accent/60 bg-muted/20 hover:bg-muted/40 flex flex-col justify-between rounded-lg border p-4 transition-colors"
+              >
+                <div>
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 class="text-accent text-lg font-semibold decoration-dashed underline-offset-4 group-hover:underline">
+                      {project.name}
+                    </h3>
+                    {project.tag && (
+                      <span class="border-border bg-background text-muted-foreground shrink-0 rounded border px-2 py-0.5 font-mono text-xs">
+                        {project.tag}
+                      </span>
+                    )}
+                  </div>
+                  <p class="text-foreground/85 mt-2 text-sm leading-relaxed">
+                    {project.description}
+                  </p>
+                </div>
+                <span class="text-muted-foreground group-hover:text-accent mt-3 inline-flex items-center gap-1 text-xs font-medium">
+                  <span>访问项目</span>
+                  <span aria-hidden="true">↗</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      pinnedPosts.length > 0 && (
+        <section
+          id="featured"
+          class:list={[
+            "pt-10 pb-6",
+            { "border-border border-b": recentPosts.length > 0 },
+          ]}
+        >
+          <h2 class="text-2xl font-semibold tracking-wide">
+            {t.home.featured}
+          </h2>
+          <ul>
+            {pinnedPosts.map(data => (
+              <Card variant="h3" {...data} />
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      recentPosts.length > 0 && (
+        <section id="recent-posts" class="pt-10 pb-6">
+          <h2 class="text-2xl font-semibold tracking-wide">
+            {t.home.recentPosts}
+          </h2>
+          <ul>
+            {recentPosts.slice(0, postsConfig.perIndex).map(data => (
+              <Card variant="h3" {...data} />
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <div class="my-8 text-center">
+      <LinkButton href={getRelativeLocaleUrl(locale, "posts")}>
+        {t.home.allPosts}
+        <IconArrowRight class="inline-block rtl:-rotate-180" />
+      </LinkButton>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const indexLayout = (document.querySelector("#main-content") as HTMLElement)
+      ?.dataset;
+    const baseRoot = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+    if (indexLayout?.layout) {
+      sessionStorage.setItem("backUrl", indexLayout.homePath ?? baseRoot);
+    }
+  });
+</script>

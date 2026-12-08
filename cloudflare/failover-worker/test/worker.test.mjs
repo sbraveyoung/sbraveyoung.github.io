@@ -1,0 +1,136 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { handleRequest } from "../src/index.mjs";
+
+const ENV = {
+  PUBLIC_ORIGIN: "https://sbrave.cn",
+  PRIMARY_ORIGIN: "https://sbraveyoung-blog.pages.dev",
+  BACKUP_ORIGIN: "https://sbraveyoung.github.io",
+  GITHUB_SUBSITE_PREFIXES: "/openstage,/uptime",
+  PRIMARY_TIMEOUT_MS: "500",
+};
+
+test("serves primary Cloudflare Pages when healthy", async () => {
+  const seen = [];
+  const fakeFetch = async req => {
+    seen.push(req.url);
+    return new Response("hello primary", { status: 200 });
+  };
+  const res = await handleRequest(
+    new Request("https://sbrave.cn/post/f36e7355/"),
+    ENV,
+    fakeFetch
+  );
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("X-Blog-Origin"), "cloudflare-pages");
+  assert.equal(await res.text(), "hello primary");
+  assert.deepEqual(seen, ["https://sbraveyoung-blog.pages.dev/post/f36e7355/"]);
+});
+
+test("preserves legitimate 404 from primary without failing over", async () => {
+  const seen = [];
+  const fakeFetch = async req => {
+    seen.push(req.url);
+    return new Response("Not Found", { status: 404 });
+  };
+  const res = await handleRequest(
+    new Request("https://sbrave.cn/non-existent"),
+    ENV,
+    fakeFetch
+  );
+  assert.equal(res.status, 404);
+  assert.equal(res.headers.get("X-Blog-Origin"), "cloudflare-pages");
+  assert.equal(seen.length, 1);
+});
+
+test("fails over to GitHub Pages when primary returns 502", async () => {
+  const seen = [];
+  const fakeFetch = async req => {
+    seen.push(req.url);
+    if (req.url.startsWith(ENV.PRIMARY_ORIGIN)) {
+      return new Response("Bad Gateway", { status: 502 });
+    }
+    return new Response("hello backup", { status: 200 });
+  };
+  const res = await handleRequest(
+    new Request("https://sbrave.cn/post/offer/101/"),
+    ENV,
+    fakeFetch
+  );
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("X-Blog-Origin"), "github-pages-failover");
+  assert.equal(await res.text(), "hello backup");
+  assert.deepEqual(seen, [
+    "https://sbraveyoung-blog.pages.dev/post/offer/101/",
+    "https://sbraveyoung.github.io/post/offer/101/",
+  ]);
+});
+
+test("fails over to GitHub Pages when primary throws network error", async () => {
+  const fakeFetch = async req => {
+    if (req.url.startsWith(ENV.PRIMARY_ORIGIN)) {
+      throw new Error("ECONNRESET");
+    }
+    return new Response("backup ok", { status: 200 });
+  };
+  const res = await handleRequest(
+    new Request("https://sbrave.cn/"),
+    ENV,
+    fakeFetch
+  );
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("X-Blog-Origin"), "github-pages-failover");
+});
+
+test("proxies /openstage and /uptime sub-sites directly to GitHub Pages", async () => {
+  const seen = [];
+  const fakeFetch = async req => {
+    seen.push(req.url);
+    return new Response("subsite ok", { status: 200 });
+  };
+  const r1 = await handleRequest(
+    new Request("https://sbrave.cn/openstage/docs.html"),
+    ENV,
+    fakeFetch
+  );
+  const r2 = await handleRequest(
+    new Request("https://sbrave.cn/uptime/"),
+    ENV,
+    fakeFetch
+  );
+  assert.equal(r1.headers.get("X-Blog-Origin"), "github-pages-subsite");
+  assert.equal(r2.headers.get("X-Blog-Origin"), "github-pages-subsite");
+  assert.deepEqual(seen, [
+    "https://sbraveyoung.github.io/openstage/docs.html",
+    "https://sbraveyoung.github.io/uptime/",
+  ]);
+});
+
+test("redirects www.sbrave.cn to https://sbrave.cn with 301", async () => {
+  const res = await handleRequest(
+    new Request("https://www.sbrave.cn/about?ref=nav"),
+    ENV,
+    async () => {
+      throw new Error("should not call fetch");
+    }
+  );
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.get("location"), "https://sbrave.cn/about?ref=nav");
+});
+
+test("rewrites origin Location redirect header back to https://sbrave.cn", async () => {
+  const fakeFetch = async () =>
+    new Response(null, {
+      status: 301,
+      headers: {
+        Location: "https://sbraveyoung-blog.pages.dev/post/f36e7355/",
+      },
+    });
+  const res = await handleRequest(
+    new Request("https://sbrave.cn/post/f36e7355"),
+    ENV,
+    fakeFetch
+  );
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.get("location"), "https://sbrave.cn/post/f36e7355/");
+});

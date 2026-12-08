@@ -1,0 +1,54 @@
+---
+import { getCollection } from "astro:content";
+import PostDetails from "@/components/PostDetails.astro";
+import { getPostSlug } from "@/utils/getPostPaths";
+import { getSortedPosts } from "@/utils/getSortedPosts";
+import {
+  getPostGroup,
+  getSeriesPosts,
+  normalizeLegacyUrl,
+} from "@/utils/gobogMeta";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("posts");
+  const sortedPosts = getSortedPosts(posts);
+
+  return sortedPosts
+    .map((post, index) => ({ post, index }))
+    .filter(
+      ({ post }) =>
+        !post.data.url || !normalizeLegacyUrl(post.data.url).startsWith("/post/")
+    )
+    .map(({ post, index }) => ({
+      params: {
+        slug: getPostSlug(post.id, post.filePath, post.data.url, "/posts/"),
+      },
+      props: {
+        post,
+        prevPost:
+          index < sortedPosts.length - 1
+            ? {
+                id: sortedPosts[index + 1].id,
+                title: sortedPosts[index + 1].data.title,
+                filePath: sortedPosts[index + 1].filePath,
+                url: sortedPosts[index + 1].data.url,
+              }
+            : null,
+        nextPost:
+          index > 0
+            ? {
+                id: sortedPosts[index - 1].id,
+                title: sortedPosts[index - 1].data.title,
+                filePath: sortedPosts[index - 1].filePath,
+                url: sortedPosts[index - 1].data.url,
+              }
+            : null,
+        seriesPosts: getSeriesPosts(sortedPosts, getPostGroup(post)),
+      },
+    }));
+}
+
+const { post, prevPost, nextPost, seriesPosts } = Astro.props;
+---
+
+<PostDetails {post} {prevPost} {nextPost} {seriesPosts} />

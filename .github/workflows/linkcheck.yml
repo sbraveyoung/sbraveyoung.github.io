@@ -1,26 +1,18 @@
 name: External link check
 
-# Weekly scan of every http(s):// reference in the rendered HTML. Dead
-# external links are surfaced as workflow annotations — the job never
-# fails, since rate-limited / momentarily-down third parties are
-# common false positives. Treat findings as a triage queue, not a
-# stop-the-world signal.
-#
-# To check more aggressively, run manually via workflow_dispatch with
-# `fatal=true` — the job will exit 1 if anything 4xx/5xx/timeout-ed.
-
 on:
   schedule:
-    - cron: '0 7 * * 0'   # 07:00 UTC every Sunday
+    - cron: '17 3 * * 0'
   workflow_dispatch:
     inputs:
-      fatal:
-        description: 'Fail the job on any dead link (default: false).'
+      fail_on_dead:
+        description: 'Exit non-zero if any dead external link is found'
         required: false
         default: 'false'
+        type: boolean
 
 concurrency:
-  group: gobog-linkcheck
+  group: blog-linkcheck
   cancel-in-progress: true
 
 jobs:
@@ -29,59 +21,41 @@ jobs:
     permissions:
       contents: read
     steps:
-      - name: Checkout site configuration
+      - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
         with:
-          ref: master
-      - name: Read configuration
-        id: cfg
-        run: python3 scripts/render-config.py
-      - name: Require private source credential
+          version: 11
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build site
+        run: pnpm build
+
+      - name: Scan external links
         env:
-          BLOG_TOKEN: ${{ secrets.GH_PAT }}
-        run: |
-          if [ -z "$BLOG_TOKEN" ]; then
-            echo '::error::GH_PAT must have Contents: Read on the private sbraveyoung/blog repository.'
-            exit 1
-          fi
-      - name: Checkout private Markdown source
-        uses: actions/checkout@v4
-        with:
-          repository: sbraveyoung/blog
-          ref: master
-          path: _blog
-          token: ${{ secrets.GH_PAT }}
-          persist-credentials: false
-      - name: Checkout pinned gobog
-        uses: actions/checkout@v4
-        with:
-          repository: sbraveyoung/gobog
-          ref: ${{ steps.cfg.outputs.gobog_ref }}
-          path: _gobog
-          persist-credentials: false
-      - name: Set up Go
-        uses: actions/setup-go@v5
-        with:
-          go-version-file: _gobog/go.mod
-          cache-dependency-path: _gobog/go.sum
-      - name: Build renderer
-        working-directory: _gobog
-        run: |
-          mkdir -p ../_bin
-          go build -o ../_bin/gobog ./src
-      - name: Render public site
-        run: ./_bin/gobog -config _gobog.toml -export _dist
-      - name: Find dead external links
-        env:
-          FATAL: ${{ github.event.inputs.fatal }}
+          FATAL: ${{ inputs.fail_on_dead || 'false' }}
         run: |
           python3 - <<'PY'
-          import concurrent.futures, os, ssl, urllib.error, urllib.request
+          import concurrent.futures
+          import os
+          import ssl
+          import urllib.error
+          import urllib.request
           from html.parser import HTMLParser
           from pathlib import Path
           from urllib.parse import urlsplit
 
-          dist = Path("_dist")
+          dist = Path("dist")
           skip_hosts = {"sbrave.cn", "localhost", "127.0.0.1", "example.com", "example.org"}
 
           class LinkExtractor(HTMLParser):
@@ -105,21 +79,23 @@ jobs:
 
           urls = set()
           for html in dist.rglob("*.html"):
-              if "__themes" in html.parts:
-                  continue
               p = LinkExtractor()
               p.feed(html.read_text(encoding="utf-8", errors="ignore"))
               urls.update(p.urls)
 
           urls = sorted(urls)
           if not urls:
-              print("::error::linkcheck found 0 external <a> URLs in _dist")
+              print("::error::linkcheck found 0 external <a> URLs in dist")
               raise SystemExit(1)
 
           ctx = ssl.create_default_context()
           def check(url):
               for method in ("HEAD", "GET"):
-                  req = urllib.request.Request(url, method=method, headers={"User-Agent": "gobog-linkcheck/1.0 (+https://sbrave.cn)"})
+                  req = urllib.request.Request(
+                      url,
+                      method=method,
+                      headers={"User-Agent": "sbrave-blog-linkcheck/1.0 (+https://sbrave.cn)"},
+                  )
                   try:
                       with urllib.request.urlopen(req, timeout=15, context=ctx) as resp:
                           return url, resp.status, ""

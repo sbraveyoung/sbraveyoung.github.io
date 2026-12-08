@@ -1,0 +1,77 @@
+---
+import { getEntry, render } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import Datetime from "@/components/Datetime.astro";
+import AiBadge from "@/components/AiBadge.astro";
+import config from "@/config";
+
+const about = await getEntry("pages", "about");
+
+if (!about) {
+  throw new Error(
+    "Missing content entry: `about.md` or `about.mdx` in `src/content/pages/`"
+  );
+}
+
+const { Content } = await render(about);
+const {
+  title,
+  description,
+  ogImage,
+  canonicalURL,
+  create_time,
+  updated_time,
+  author,
+  ai,
+  cover,
+} = about.data;
+---
+
+<Layout
+  title={`${title} | ${config.site.title}`}
+  description={description || config.site.description}
+  ogImage={cover || ogImage}
+  canonicalURL={canonicalURL}
+>
+  <Header />
+
+  <Breadcrumb />
+
+  <Main pageTitle={title} class="app-prose">
+    {
+      (create_time || author || ai) && (
+        <div class="not-prose mb-6 flex flex-wrap items-center gap-3">
+          {create_time && (
+            <Datetime
+              pubDatetime={create_time}
+              modDatetime={updated_time}
+              showUpdated={true}
+            />
+          )}
+          {author && (
+            <span class="text-muted-foreground text-sm">· {author}</span>
+          )}
+          <AiBadge ai={ai} size="sm" />
+        </div>
+      )
+    }
+    {
+      cover && (
+        <figure class="not-prose mb-6 overflow-hidden rounded-lg border border-border">
+          <img
+            src={cover}
+            alt={title}
+            class="max-h-80 w-full object-cover"
+          />
+        </figure>
+      )
+    }
+    <Content />
+  </Main>
+
+  <Footer />
+</Layout>

@@ -1,0 +1,45 @@
+---
+import { getAiBadgeKind, getAiBadgeLabel, type AiValue } from "@/utils/gobogMeta";
+
+type Props = {
+  ai?: AiValue;
+  size?: "sm" | "md";
+  class?: string;
+};
+
+const { ai, size = "sm", class: className = "" } = Astro.props;
+const label = getAiBadgeLabel(ai);
+const kind = getAiBadgeKind(ai);
+---
+
+{
+  label && (
+    <span
+      data-ai-badge={kind}
+      title={label}
+      class:list={[
+        "inline-flex items-center gap-1 rounded-full border font-medium whitespace-nowrap",
+        size === "sm" ? "px-2 py-0.5 text-xs" : "px-2.5 py-0.5 text-xs sm:text-sm",
+        kind === "generated"
+          ? "border-amber-500/40 bg-amber-500/10 text-amber-700 dark:border-amber-400/40 dark:bg-amber-400/15 dark:text-amber-300"
+          : "border-accent/40 bg-accent/10 text-accent",
+        className,
+      ]}
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        class="size-3.5 shrink-0"
+      >
+        <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+      </svg>
+      <span>{label}</span>
+    </span>
+  )
+}
