@@ -14,7 +14,32 @@ def quote(value):
     return json.dumps(value,ensure_ascii=False)
 blog={k:cfg.get(k,default) for k,default in {'domain':'https://sbrave.cn','title':'sbraveyoung · 字里行间','subtitle':'阅读 · 实践 · 思考','description':'一个程序员的笔记本','author':'sbraveyoung','cname':'','timezone':'Asia/Shanghai'}.items()}
 blog.update(theme='_gobog/themes/'+theme,source='_blog')
-lines=['[blog]']+[k+' = '+quote(v) for k,v in blog.items()]+['include_drafts = false','include_hidden = false','[http]','addr = ""','addrs = ""','[data]','dir = "_data"','[comments]']
+lines=['[blog]']+[k+' = '+quote(v) for k,v in blog.items()]+['include_drafts = false','include_hidden = false']
+projects=cfg.get('projects',[])
+if not isinstance(projects,list):
+    raise ValueError('projects must be a list')
+for item in projects:
+    if not isinstance(item,dict):
+        raise ValueError('Each project entry must be an object')
+    name=item.get('name','')
+    url=item.get('url','')
+    if not isinstance(name,str) or not name.strip() or not isinstance(url,str) or not url.strip():
+        raise ValueError('Each project must have non-empty string name and url')
+    u=url.strip()
+    if not (u.startswith(('https://','http://')) or (u.startswith('/') and not u.startswith('//'))):
+        raise ValueError('Unsupported project url scheme: '+u)
+    lines.append('[[blog.projects]]')
+    lines.append('name = '+quote(name.strip()))
+    lines.append('url = '+quote(u))
+    for opt in ('description','tag'):
+        val=item.get(opt,'')
+        if val is None:
+            continue
+        if not isinstance(val,str):
+            raise ValueError('project.'+opt+' must be a string')
+        if val.strip():
+            lines.append(opt+' = '+quote(val.strip()))
+lines.extend(['[http]','addr = ""','addrs = ""','[data]','dir = "_data"','[comments]'])
 comments=cfg.get('comments',{})
 enabled=comments.get('enabled',False)
 if not isinstance(enabled,bool):raise ValueError('comments.enabled must be Boolean')
