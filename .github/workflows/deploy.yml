@@ -43,12 +43,34 @@ jobs:
       - name: Verify built output and privacy guard
         run: pnpm verify
 
-      - name: Upload built dist artifact
+      - name: Upload built dist artifact (for Cloudflare Pages)
+        if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: blog-dist
           path: dist
           retention-days: 3
+
+      - name: Prepare GitHub Pages bundle
+        if: github.event_name != 'pull_request'
+        env:
+          DISABLE_CNAME: ${{ vars.DISABLE_GH_PAGES_CNAME }}
+        run: |
+          rm -rf dist-gh-pages
+          cp -a dist dist-gh-pages
+          if [ "$DISABLE_CNAME" != "true" ]; then
+            printf 'sbrave.cn\n' > dist-gh-pages/CNAME
+            echo "Keeping dist-gh-pages/CNAME=sbrave.cn (set repo variable DISABLE_GH_PAGES_CNAME=true after Cloudflare Worker cutover)."
+          else
+            rm -f dist-gh-pages/CNAME
+            echo "DISABLE_GH_PAGES_CNAME=true: serving GitHub Pages directly at sbraveyoung.github.io for Worker failover."
+          fi
+
+      - name: Upload GitHub Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist-gh-pages
 
   deploy-github-pages:
     if: github.event_name != 'pull_request'
@@ -61,29 +83,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Download built dist artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: blog-dist
-          path: dist
-
-      - name: Configure GitHub Pages CNAME
-        env:
-          DISABLE_CNAME: ${{ vars.DISABLE_GH_PAGES_CNAME }}
-        run: |
-          if [ "$DISABLE_CNAME" != "true" ]; then
-            printf 'sbrave.cn\n' > dist/CNAME
-            echo "Keeping dist/CNAME=sbrave.cn (set repo variable DISABLE_GH_PAGES_CNAME=true after Cloudflare Worker cutover)."
-          else
-            rm -f dist/CNAME
-            echo "DISABLE_GH_PAGES_CNAME=true: serving GitHub Pages directly at sbraveyoung.github.io for Worker failover."
-          fi
-
-      - name: Upload GitHub Pages artifact
-        uses: actions/upload-pages-artifact@v4
-        with:
-          path: dist
-
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
