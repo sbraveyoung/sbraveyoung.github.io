@@ -33,7 +33,7 @@ function parseFrontmatterBlock(raw) {
 }
 
 function extractScalar(fm, key) {
-  const re = new RegExp(`^\\s*${key}\\s*:\\s*(.+?)\\s*$`, "m");
+  const re = new RegExp(`^${key}\\s*:\\s*(.+?)\\s*$`, "m");
   const m = fm.match(re);
   if (!m) return undefined;
   return m[1].replace(/^["']|["']$/g, "").trim();
@@ -69,7 +69,7 @@ for (const file of allContentFiles) {
     continue;
   }
   const url = extractScalar(fm, "url");
-  if (url) expectedPublicUrls.push(url);
+  if (url && rel !== "pages/site.md") expectedPublicUrls.push(url);
 }
 assert(
   privateLeaks.length === 0,
@@ -156,7 +156,19 @@ const legacyEvolve2Path = path.join(DIST_DIR, "post/blog-evolve-2/index.html");
 assert(
   fs.existsSync(legacyEvolve2Path) &&
     fs.readFileSync(legacyEvolve2Path, "utf8").includes("/post/77a668/"),
-  "Legacy /post/blog-evolve-2 redirects cleanly to /post/77a668/"
+  "Legacy /post/blog-evolve-2 redirects cleanly to /post/77a668/ (driven by post aliases)"
+);
+
+const cfRedirectsPath = path.join(DIST_DIR, "_redirects");
+assert(
+  fs.existsSync(cfRedirectsPath) &&
+    fs.readFileSync(cfRedirectsPath, "utf8").includes("/post/blog-evolve-2 /post/77a668/ 301"),
+  "dist/_redirects generated dynamically from local post aliases"
+);
+
+assert(
+  fs.existsSync(path.join(PAGES_DIR, "site.md")),
+  "Local single source of truth src/content/pages/site.md is synced"
 );
 
 const qingzhouHtml = fs.readFileSync(

@@ -1,3 +1,6 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { defineConfig, envField, svgoOptimizer } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import mdx from "@astrojs/mdx";
@@ -18,14 +21,32 @@ import {
   inlineTocDeprecation,
   rehypeInlineToc,
 } from "./src/utils/rehypeInlineToc";
+import {
+  loadLocalPostRedirects,
+  buildCloudflareRedirectsFile,
+} from "./src/utils/localSiteSource";
 import config from "./astro-paper.config";
+
+const postRedirects = loadLocalPostRedirects();
+
+function emitCloudflareRedirects() {
+  return {
+    name: "emit-cloudflare-redirects",
+    hooks: {
+      "astro:build:done"({ dir }: { dir: URL }) {
+        const content = buildCloudflareRedirectsFile(postRedirects);
+        if (content) {
+          const outDir = fileURLToPath(dir);
+          fs.writeFileSync(path.join(outDir, "_redirects"), content, "utf8");
+        }
+      },
+    },
+  };
+}
 
 export default defineConfig({
   site: config.site.url,
-  redirects: {
-    "/post/blog-evolve-2": "/post/77a668/",
-    "/post/blog-evolve-3": "/post/77a668/",
-  },
+  redirects: postRedirects,
   integrations: [
     mdx(),
     sitemap({
@@ -33,6 +54,7 @@ export default defineConfig({
         config.features?.showArchives !== false || !/\/archives\/?$/.test(page),
     }),
     inlineTocDeprecation(),
+    emitCloudflareRedirects(),
   ],
   i18n: {
     locales: ["zh-CN"],

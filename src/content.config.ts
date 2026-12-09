@@ -59,6 +59,7 @@ const baseFields = {
     .nullable()
     .optional()
     .transform(v => v?.trim() ?? ""),
+  aliases: flexibleTagsSchema,
   create_time: requiredDateSchema,
   updated_time: optionalDateSchema,
   description: z
@@ -115,6 +116,10 @@ const pages = defineCollection({
     ...baseFields,
     create_time: optionalDateSchema,
     timeline: z.array(timelineItemSchema).optional().default([]),
+    site: z.record(z.string(), z.unknown()).optional(),
+    socials: z.array(z.record(z.string(), z.unknown())).optional(),
+    projects: z.array(z.record(z.string(), z.unknown())).optional(),
+    series: z.array(z.record(z.string(), z.unknown())).optional(),
   }),
 });
 
