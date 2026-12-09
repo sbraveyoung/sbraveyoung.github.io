@@ -10,6 +10,8 @@ import Socials from "@/components/Socials.astro";
 import Card from "@/components/Card.astro";
 import LinkButton from "@/components/LinkButton.astro";
 import { getSortedPosts } from "@/utils/getSortedPosts";
+import { getPostGroup } from "@/utils/gobogMeta";
+import { selectHomepagePosts } from "@/utils/selectHomepagePosts";
 import { getAllSeries, getSeriesUrl } from "@/utils/series";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
@@ -28,6 +30,12 @@ const pinnedPosts = sortedPosts.filter(
 );
 const recentPosts = sortedPosts.filter(
   ({ data }) => !data.pin && !data.featured
+);
+const homepageRecentPosts = selectHomepagePosts(
+  recentPosts,
+  post => getPostGroup(post),
+  postsConfig.perIndex,
+  2
 );
 const homePath = getRelativeLocaleUrl(locale, "");
 const earliestYear = sortedPosts.reduce(
@@ -289,7 +297,7 @@ const rssHref = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`;
             </a>
           </div>
           <ul>
-            {recentPosts.slice(0, postsConfig.perIndex).map(data => (
+            {homepageRecentPosts.map(data => (
               <Card variant="h3" {...data} />
             ))}
           </ul>

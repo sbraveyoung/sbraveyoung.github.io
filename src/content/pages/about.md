@@ -59,4 +59,4 @@ cover: ""
 - 邮箱: <sbraveyoung@gmail.com>
 - Github: [sbraveyoung](https://github.com/sbraveyoung/)
 - 知乎: [编程那些事儿](https://zhuanlan.zhihu.com/sbrave)
-- 公众号: [GopherDeveloper](/image/WeChatPublishPlatformQRcode.jpg)（很久未写，请谨慎关注！）
+- 公众号: GopherDeveloper（很久未写，请谨慎关注！）
