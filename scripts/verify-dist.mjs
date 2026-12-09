@@ -1,5 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
+import {
+  loadLocalSiteData,
+  getPublishedSeriesNames,
+} from "../src/utils/localSiteSource.js";
 
 const PROJECT_ROOT = path.resolve(import.meta.dirname, "..");
 const CONTENT_DIR = path.join(PROJECT_ROOT, "src/content");
@@ -170,6 +174,13 @@ assert(
   fs.existsSync(path.join(PAGES_DIR, "site.md")),
   "Local single source of truth src/content/pages/site.md is synced"
 );
+const localSite = loadLocalSiteData(PROJECT_ROOT);
+const configuredSeries = localSite.series.map(s => s.name).sort();
+const actualSeries = getPublishedSeriesNames(PROJECT_ROOT);
+assert(
+  JSON.stringify(configuredSeries) === JSON.stringify(actualSeries),
+  `site.md series list (${configuredSeries.join(", ")}) matches actual src/content/post/ series folders 1-to-1`
+);
 
 const qingzhouHtml = fs.readFileSync(
   path.join(DIST_DIR, "post/qingzhou/index.html"),
@@ -251,8 +262,9 @@ const aboutHtml = fs.readFileSync(path.join(DIST_DIR, "about/index.html"), "utf8
 assert(
   aboutHtml.includes('id="timeline"') &&
     aboutHtml.includes("2026") &&
-    aboutHtml.includes("2016 – 2017"),
-  "dist/about/index.html renders reverse-chronological timeline with single-year and range entries"
+    aboutHtml.includes("2016 – 2017") &&
+    !aboutHtml.includes("/series/AI"),
+  "dist/about/index.html renders reverse-chronological timeline with zero dead unpublished series links"
 );
 assert(
   fs.existsSync(path.join(DIST_DIR, "rss.xml")) &&

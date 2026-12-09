@@ -6,26 +6,36 @@ import path from "node:path";
 import {
   parseSimpleFrontmatter,
   loadLocalSiteData,
+  getPublishedSeriesNames,
   loadLocalPostRedirects,
   buildCloudflareRedirectsFile,
 } from "../src/utils/localSiteSource.js";
 
-test("loadLocalSiteData reads site metadata, socials, projects, and series from src/content/pages/site.md", () => {
+test("loadLocalSiteData reads full site, posts, features, socials, shareLinks, projects, and active series from src/content/pages/site.md", () => {
   const data = loadLocalSiteData();
   assert.equal(data.site.title, "sbraveyoung · 字里行间");
   assert.equal(data.site.subtitle, "阅读 · 思考 · 实践");
   assert.equal(data.site.author, "sbraveyoung");
+  assert.equal(data.site.logoText, "字");
+  assert.equal(data.site.sinceYear, 2016);
+  assert.equal(data.site.ogImage, "default-og.jpg");
+  assert.equal(data.posts.perPage, 10);
+  assert.equal(data.posts.perIndex, 8);
+  assert.equal(data.features.lightAndDarkMode, true);
+  assert.equal(data.features.toc, true);
+  assert.equal(data.features.search, "pagefind");
+  assert.equal(data.shareLinks.length, 3);
   assert.equal(data.projects.length, 2);
   assert.equal(data.projects[0].name, "轻舟 · Qingzhou");
   assert.equal(data.projects[0].postUrl, "/post/qingzhou/");
   assert.equal(data.projects[1].name, "OpenStage");
   assert.equal(data.projects[1].postUrl, "/post/openstage/");
-  assert.ok(
-    data.series.some(
-      s => s.name === "具体技术（AI时代大可不必去看了）" && s.priority === 90
-    )
-  );
   assert.ok(data.socials.some(s => s.name === "github"));
+
+  // Enforce 1-to-1 parity between site.md series list and actual published series directories
+  const configuredSeries = data.series.map(s => s.name).sort();
+  const actualSeries = getPublishedSeriesNames();
+  assert.deepEqual(configuredSeries, actualSeries);
 });
 
 test("loadLocalPostRedirects extracts aliases from published posts and skips unpublished drafts", () => {

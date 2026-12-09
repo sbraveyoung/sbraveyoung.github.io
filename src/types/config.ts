@@ -23,6 +23,10 @@ interface SiteConfig {
   projects?: ProjectItem[];
   /** Fallback OG image filename in /public, e.g. "og.jpg" */
   ogImage?: string;
+  /** Single-character brand badge in header */
+  logoText?: string;
+  /** Copyright starting year shown in footer */
+  sinceYear?: number;
   /** HTML lang attribute, defaults to "en" */
   lang?: string;
   /** IANA timezone for post dates, e.g. "Asia/Bangkok" */
@@ -132,6 +136,8 @@ type ResolvedSiteConfig = Required<
     | "timezone"
     | "dir"
     | "ogImage"
+    | "logoText"
+    | "sinceYear"
     | "projects"
   >
 > &

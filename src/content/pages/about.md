@@ -11,7 +11,7 @@ timeline:
   - period: "2026"
     tag: "独立开发 · AI"
     title: "开源两款原生 Swift 6 工具，博客迁入 Astro 生态"
-    summary: "发布原生双端网络客户端「轻舟 · Qingzhou」与零依赖 macOS 工作台「OpenStage」；整理 11 篇《AI 入门到精通》学习路线；博客告别自研引擎，转向 Astro + AstroPaper 与双活托管。"
+    summary: "发布原生双端网络客户端「轻舟 · Qingzhou」与零依赖 macOS 工作台「OpenStage」；博客告别自研引擎，转向 Astro + AstroPaper 与双活托管，并将百余篇早期具体技术笔记归档回本地。"
   - period: "2024 – 2025"
     tag: "AI 工程 · 写作流"
     title: "深度拥抱 AI 编程与 Obsidian 知识库工作流"
@@ -43,7 +43,7 @@ timeline:
 ## 2026 近况（Now）
 
 - **独立原生工具折腾中**：用 Swift 6 与 SwiftUI 在苹果生态里做自己每天都在用的效率工具——基于 `xray-core` 的双端原生网络客户端 [**轻舟 · Qingzhou**](https://qingzhou-app.github.io/qingzhou/)，以及零第三方依赖、全程保持 SIP 开启的 macOS 多屏工作台与平铺窗口管理器 [**OpenStage**](https://sbrave.cn/openstage/)；
-- **系统梳理 AI 工程实践**：在博客持续整理 [**AI 入门到精通系列**](/series/AI%E5%85%A5%E9%97%A8%E5%88%B0%E7%B2%BE%E9%80%9A%E7%B3%BB%E5%88%97/)，把大模型、多模态、推理部署与 Agent 工程的脉络写给自己复盘，也留作备忘；
+- **沉淀 AI 时代的工程与思考方法**：将早期基础入门与刷题笔记收归本地归档，线上只保留真实项目复盘、工程取舍与长期思考；
 - **简化写作发布链路**：博客刚刚告别自研静态引擎，迁移至 Astro + AstroPaper，继续保留 Obsidian 写作习惯，让注意力回到写文章本身；
 
 ## 编程知识栈

@@ -127,16 +127,44 @@ export function loadLocalSiteData(projectRoot) {
   const root = resolveProjectRoot(projectRoot);
   const siteMdPath = path.join(root, "src/content/pages/site.md");
   if (!fs.existsSync(siteMdPath)) {
-    return { site: {}, socials: [], projects: [], series: [] };
+    return {
+      site: {},
+      posts: {},
+      features: {},
+      socials: [],
+      shareLinks: [],
+      projects: [],
+      series: [],
+    };
   }
   const raw = fs.readFileSync(siteMdPath, "utf8");
   const fm = parseSimpleFrontmatter(raw);
   return {
     site: fm.site && typeof fm.site === "object" ? fm.site : {},
+    posts: fm.posts && typeof fm.posts === "object" ? fm.posts : {},
+    features: fm.features && typeof fm.features === "object" ? fm.features : {},
     socials: Array.isArray(fm.socials) ? fm.socials : [],
+    shareLinks: Array.isArray(fm.shareLinks) ? fm.shareLinks : [],
     projects: Array.isArray(fm.projects) ? fm.projects : [],
     series: Array.isArray(fm.series) ? fm.series : [],
   };
+}
+
+export function getPublishedSeriesNames(projectRoot) {
+  const root = resolveProjectRoot(projectRoot);
+  const postsDir = path.join(root, "src/content/post");
+  const names = new Set();
+  for (const file of walkMarkdown(postsDir)) {
+    const raw = fs.readFileSync(file, "utf8");
+    const fm = parseSimpleFrontmatter(raw);
+    if (fm.publish === false) continue;
+    const rel = path.relative(postsDir, file).replace(/\\/g, "/");
+    const parts = rel.split("/");
+    if (parts.length > 1) {
+      names.add(parts[0]);
+    }
+  }
+  return [...names].sort();
 }
 
 function walkMarkdown(dir) {

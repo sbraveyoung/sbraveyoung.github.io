@@ -14,6 +14,8 @@ const config: ResolvedAstroPaperConfig = {
   site: {
     ...userConfig.site,
     ogImage: userConfig.site.ogImage ?? DEFAULT_OG_IMAGE,
+    logoText: userConfig.site.logoText ?? "字",
+    sinceYear: userConfig.site.sinceYear ?? 2016,
     lang: userConfig.site.lang ?? "zh-CN",
     timezone: userConfig.site.timezone ?? "Asia/Shanghai",
     dir: userConfig.site.dir ?? "ltr",
