@@ -4,7 +4,7 @@ author: sbraveyoung
 id: about
 url: /about
 create_time: "2018-06-03 23:07:05"
-updated_time: "2026-12-09 14:50:00"
+updated_time: "2026-12-09 15:30:00"
 description: "sbraveyoung 的个人简介：十年音视频与后端工程实践、开源框架 BMF 经历、原生 Swift 独立工具与 AI 工程近况。"
 category: ""
 tags:
@@ -16,6 +16,27 @@ private: false
 pin: false
 ai: false
 cover: ""
+timeline:
+  - period: "2026"
+    tag: "独立开发 · AI"
+    title: "开源两款原生 Swift 6 工具，博客迁入 Astro 生态"
+    summary: "发布原生双端网络客户端「轻舟 · Qingzhou」与零依赖 macOS 工作台「OpenStage」；整理 11 篇《AI 入门到精通》学习路线；博客告别自研引擎，转向 Astro + AstroPaper 与双活托管。"
+  - period: "2024 – 2025"
+    tag: "AI 工程 · 写作流"
+    title: "深度拥抱 AI 编程与 Obsidian 知识库工作流"
+    summary: "把写作与知识沉淀全面迁至 Obsidian，围绕个人博客迭代自动化构建、预览与发布链路，并开始系统实践大模型与 Agent 工程。"
+  - period: "2021 – 2023"
+    tag: "多媒体 · BMF"
+    title: "深耕多媒体框架与大规模短视频播放体验"
+    summary: "参与开源通用多媒体处理框架 BMF 研发，聚焦音视频编解码、上传分发与播放体验优化（具体里程碑与年份区间可按需在 Obsidian 中直接调整）。"
+  - period: "2018 – 2020"
+    tag: "音视频 · Go"
+    title: "低延迟直播、后端性能调优与独立博客成型"
+    summary: "专注直播/点播传输协议（RTMP / HTTP-FLV / LL-HLS / WebRTC）与 Go 服务端高并发优化；系统整理《音视频系列》《剑指 Offer》41 篇题解并独立运营 sbrave.cn。"
+  - period: "2016 – 2017"
+    tag: "起步 · 基础"
+    title: "开启长期技术写作与系统基础沉淀"
+    summary: "手写实现常见数据结构与算法，整理计算机网络与操作系统核心笔记，写下早期个人随笔《说说付费软件》等文章。"
 ---
 ## 关于我
 

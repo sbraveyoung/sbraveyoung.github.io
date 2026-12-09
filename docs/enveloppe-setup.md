@@ -17,11 +17,15 @@
 
 ## 2. 唯一需要手动完成的步骤：填入 GitHub Token
 
-1. 访问 GitHub → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**。
+1. 打开直达链接创建 Fine-grained Token：`https://github.com/settings/personal-access-tokens/new`（已有 Token 可在 `https://github.com/settings/personal-access-tokens` 直接补勾权限，无需重新生成）。
 2. **Repository access**：仅选择 `sbraveyoung/sbraveyoung.github.io`。
-3. **Permissions**：仅勾选 **Contents: Read and write**，生成并复制 Token。
-4. 重启 Obsidian → **设置 → 第三方插件 → Enveloppe → GitHub Config → GitHub Token**，粘贴并保存。
-5. （可选）测试单篇发布正常后，停用旧版 `Gobog Sync` 插件。
+3. **Permissions → Repository permissions**（**两项必勾！**）：
+   - **Contents**：`Read and write`（推送文章与图片）
+   - **Pull requests**：`Read and write`（Enveloppe 发布时会自动创建并合并 PR，缺这项会在发布时报 403）
+   - （`Metadata: Read-only` 会由 GitHub 自动选中）
+4. 生成并复制 Token → 打开 Obsidian → **设置（`Cmd+,`）→ 第三方插件 → Enveloppe → GitHub Config → GitHub Token** → 点击 Secret 选择框新建/关联密钥并粘贴 Token。
+5. **重要（避开 Enveloppe v7.8.2 命令面板缓存 Bug）**：保存密钥后，请直接点击设置页内的 **`Test connection` 按钮**（或先 `Cmd+Q` 重启 Obsidian 再用命令面板运行 `Enveloppe: Test the connection`），因为 Enveloppe 的命令面板回调在启动时会缓存旧 `octokit` 实例。
+6. 若 Fine-grained Token 仍提示校验失败（或遇到国内网络问题），可改用 Enveloppe 设置页内置的 Classic Token 直达链接：`https://github.com/settings/tokens/new?scopes=repo,workflow`（只勾选 `repo` 即可）。
 
 ## 3. 日常写作与隐私保护
 

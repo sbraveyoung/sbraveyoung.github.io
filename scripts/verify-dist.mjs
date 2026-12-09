@@ -215,6 +215,13 @@ assert(
     fs.existsSync(path.join(DIST_DIR, "series/AI入门到精通系列/index.html")),
   "Series detail pages (/series/剑指offer系列/ and /series/AI入门到精通系列/) built cleanly"
 );
+const aboutHtml = fs.readFileSync(path.join(DIST_DIR, "about/index.html"), "utf8");
+assert(
+  aboutHtml.includes('id="timeline"') &&
+    aboutHtml.includes("2026") &&
+    aboutHtml.includes("2016 – 2017"),
+  "dist/about/index.html renders reverse-chronological timeline with single-year and range entries"
+);
 assert(
   fs.existsSync(path.join(DIST_DIR, "rss.xml")) &&
     fs

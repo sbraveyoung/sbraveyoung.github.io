@@ -132,6 +132,13 @@ const posts = defineCollection({
     ),
 });
 
+const timelineItemSchema = z.object({
+  period: z.string(),
+  title: z.string(),
+  summary: z.string().optional().default(""),
+  tag: z.string().optional().default(""),
+});
+
 const pages = defineCollection({
   loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: "./src/content/pages" }),
   schema: z.object({
@@ -139,6 +146,7 @@ const pages = defineCollection({
     create_time: optionalDateSchema,
     ogImage: z.string().optional(),
     canonicalURL: z.string().optional(),
+    timeline: z.array(timelineItemSchema).optional().default([]),
   }),
 });
 
