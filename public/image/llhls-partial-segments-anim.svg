@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 365" width="920" height="365" role="img" aria-label="传统 HLS 与低延迟 LL-HLS 分片传输时序动图">
+  <style>
+    @keyframes fadeBlock {
+      0%, 65% { opacity: 0.25; }
+      75%, 95% { opacity: 1; }
+      100% { opacity: 0.25; }
+    }
+    @keyframes partPulse {
+      0% { opacity: 0.2; }
+      15%, 85% { opacity: 1; }
+      100% { opacity: 0.2; }
+    }
+    .hls-full { animation: fadeBlock 4.8s ease-in-out infinite; }
+    .p1 { animation: partPulse 4.8s linear infinite 0.0s; }
+    .p2 { animation: partPulse 4.8s linear infinite 0.5s; }
+    .p3 { animation: partPulse 4.8s linear infinite 1.0s; }
+    .p4 { animation: partPulse 4.8s linear infinite 1.5s; }
+    .p5 { animation: partPulse 4.8s linear infinite 2.0s; }
+    .p6 { animation: partPulse 4.8s linear infinite 2.5s; }
+    @media (prefers-reduced-motion: reduce) {
+      .hls-full, .p1, .p2, .p3, .p4, .p5, .p6 { animation: none; opacity: 1; }
+    }
+  </style>
+  <rect x="1" y="1" width="918" height="363" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="32" y="40" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="18" font-weight="700" fill="#0F172A">传统 HLS 与低延迟 LL-HLS 分片发布时序对比</text>
+  <text x="32" y="62" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12.5" fill="#475569">传统模式必须攒满整块 6 秒 TS 才能下发；LL-HLS 拆成 200ms 级子分片（EXT-X-PART）配合预加载提示边产边下</text>
+
+  <!-- Track 1: Traditional HLS -->
+  <rect x="30" y="84" width="860" height="114" rx="12" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.2"/>
+  <text x="48" y="108" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="700" fill="#991B1B">1. 传统 HLS：必须等完整 6 秒主分片编码落盘后才更新 m3u8</text>
+  <rect x="48" y="124" width="490" height="44" rx="8" fill="#FEE2E2" stroke="#F87171" stroke-dasharray="6 4"/>
+  <text x="293" y="151" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12.5" fill="#991B1B">源站编码累积中（客户端空等整整 6 秒，期间只能轮询）</text>
+  <rect x="554" y="124" width="314" height="44" rx="8" fill="#EF4444" class="hls-full"/>
+  <text x="711" y="151" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12.5" font-weight="700" fill="#FFFFFF">6s 后才发布 fileSequence271.ts → 开始拉流</text>
+  <circle cy="182" r="5" fill="#DC2626">
+    <animate attributeName="cx" values="55;530;860;55" keyTimes="0;0.7;0.96;1" dur="4.8s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Track 2: LL-HLS -->
+  <rect x="30" y="214" width="860" height="126" rx="12" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1.2"/>
+  <text x="48" y="238" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="700" fill="#14532D">2. LL-HLS：将 6 秒切成 200–333ms 小分片 + EXT-X-PRELOAD-HINT 阻塞预取</text>
+
+  <rect x="48" y="254" width="118" height="42" rx="7" fill="#22C55E" class="p1"/>
+  <text x="107" y="279" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#FFFFFF">Part 271.0</text>
+
+  <rect x="176" y="254" width="118" height="42" rx="7" fill="#22C55E" class="p2"/>
+  <text x="235" y="279" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#FFFFFF">Part 271.1</text>
+
+  <rect x="304" y="254" width="118" height="42" rx="7" fill="#16A34A" class="p3"/>
+  <text x="363" y="279" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#FFFFFF">Part 271.2 (I)</text>
+
+  <rect x="432" y="254" width="118" height="42" rx="7" fill="#22C55E" class="p4"/>
+  <text x="491" y="279" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#FFFFFF">Part 271.3</text>
+
+  <rect x="560" y="254" width="118" height="42" rx="7" fill="#22C55E" class="p5"/>
+  <text x="619" y="279" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#FFFFFF">Part 271.4</text>
+
+  <rect x="688" y="254" width="180" height="42" rx="7" fill="#0EA5E9" class="p6"/>
+  <text x="778" y="279" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#FFFFFF">PRELOAD-HINT 预挂起</text>
+
+  <text x="48" y="324" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#166534">客户端提前发 GET 请求，服务器一旦产出下一小片立即推回，无需轮询，发现新分片耗时 &lt; 1 RTT。</text>
+</svg>

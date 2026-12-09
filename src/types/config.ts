@@ -1,6 +1,7 @@
 export interface ProjectItem {
   name: string;
   url: string;
+  postUrl?: string;
   description: string;
   tag?: string;
 }

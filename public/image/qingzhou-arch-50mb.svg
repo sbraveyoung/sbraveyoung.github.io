@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 410" width="920" height="410" role="img" aria-label="轻舟双进程隔离与跨网救网架构图">
+  <defs>
+    <marker id="aq1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#0369A1"/></marker>
+    <marker id="aq2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#0F766E"/></marker>
+  </defs>
+  <rect x="1" y="1" width="918" height="408" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="32" y="40" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="18" font-weight="700" fill="#0F172A">轻舟（Qingzhou）双进程隔离与跨网救网架构</text>
+  <text x="32" y="62" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12.5" fill="#475569">主界面零链接 85MB Go 运行时确保秒开；隧道扩展严守 iOS 50MB 内存红线并保留 Tailscale 逃逸救网通道</text>
+
+  <!-- Top Left: Main App -->
+  <rect x="32" y="88" width="405" height="148" rx="12" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.6"/>
+  <rect x="32" y="88" width="405" height="32" rx="12" fill="#E0F2FE"/>
+  <text x="48" y="109" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="700" fill="#0C4A6E">主程序进程（iOS / macOS SwiftUI · 冷启动 &lt; 1s）</text>
+  <text x="48" y="142" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• 严禁链接 LibXray（省掉 85MB Go 运行时开销）</text>
+  <text x="48" y="164" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• 四维择优打分：经代理延迟 + 稳定性 + 被动带宽 + 倍率</text>
+  <text x="48" y="186" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• 60fps 流量波形 / DAG 拓扑图 / 日月域名流量账本</text>
+  <text x="48" y="208" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• 小组件 / 灵动岛 / 快捷指令 / 个人 iCloud 5 版本备份</text>
+
+  <!-- IPC arrow -->
+  <line x1="437" y1="162" x2="493" y2="162" stroke="#0369A1" stroke-width="2.2" marker-end="url(#aq1)"/>
+  <text x="465" y="150" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" fill="#0369A1">IPC 预检</text>
+  <text x="465" y="180" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="10.5" fill="#64748B">零断流热切</text>
+
+  <!-- Top Right: Tunnel Extension -->
+  <rect x="499" y="88" width="389" height="148" rx="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.6"/>
+  <rect x="499" y="88" width="389" height="32" rx="12" fill="#CCFBF1"/>
+  <text x="515" y="109" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="700" fill="#134E4A">隧道扩展进程（NEPacketTunnel · 死守 50MB 红线）</text>
+  <text x="515" y="142" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• socketpair TUN shim + xray-core（7 大协议矩阵）</text>
+  <text x="515" y="164" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• 隧道内「经代理延迟」终裁探测，当场淘汰假活节点</text>
+  <text x="515" y="186" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• IPv4 / IPv6 双栈接管 + 独立托管定时自动断流</text>
+  <text x="515" y="208" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• macOS 高速跳板 → 独享落地双出口多跳 + pf 防泄露</text>
+
+  <!-- Bottom: Remote Rescue & Traffic Split -->
+  <rect x="32" y="256" width="405" height="126" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="48" y="282" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="700" fill="#92400E">手机端到端加密远程救网（零云端中转）</text>
+  <text x="48" y="306" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• 钥匙串 256-bit 预共享密钥 + X25519 + ChaCha20-Poly1305</text>
+  <text x="48" y="328" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• 局域网 Bonjour 自动发现；外网走 Tailscale 虚拟网段直连</text>
+  <text x="48" y="350" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#92400E">• 内置 Tailscale 控制面与数据面双逃逸，Mac 切死节点也能救活</text>
+
+  <rect x="499" y="256" width="389" height="126" rx="12" fill="#F0FDF4" stroke="#22C55E" stroke-width="1.4"/>
+  <text x="515" y="282" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="700" fill="#14532D">四维择优与省流量策略（不把流量当耗材）</text>
+  <text x="515" y="306" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• 自动识别 0.5x / 1x / 2x 倍率，延迟接近优先走低倍率</text>
+  <text x="515" y="328" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• 延迟仅发 KB 级空响应；带宽全靠日常真实下载被动观测</text>
+  <text x="515" y="350" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#166534">• 三档预设（速度 / 均衡 / 省流量）+「为什么选它」拆解</text>
+
+  <line x1="234" y1="256" x2="234" y2="240" stroke="#D97706" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <line x1="693" y1="256" x2="693" y2="240" stroke="#15803D" stroke-width="1.8" stroke-dasharray="4 3"/>
+</svg>

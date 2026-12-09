@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420" role="img" aria-label="博客发布与双活容灾动态拓扑图">
+  <style>
+    @keyframes dashFlow { to { stroke-dashoffset: -28; } }
+    @keyframes dashSlow { to { stroke-dashoffset: -24; } }
+    .flow-green { stroke-dasharray: 8 6; animation: dashFlow 1.1s linear infinite; }
+    .flow-blue { stroke-dasharray: 7 5; animation: dashSlow 1.4s linear infinite; }
+    .flow-amber { stroke-dasharray: 6 6; animation: dashSlow 1.8s linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .flow-green, .flow-blue, .flow-amber { animation: none; }
+    }
+  </style>
+  <defs>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#15803D"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#0369A1"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#D97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="918" height="418" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="32" y="40" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="18" font-weight="700" fill="#0F172A">单仓双线构建与 Cloudflare / GitHub Pages 自动容灾链路</text>
+  <text x="32" y="62" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12.5" fill="#475569">上路为写作发布与双线独立构建（蓝线）；下路为读者访问 sbrave.cn 的实时主备路由（绿线正常 / 橙线自动故障切换）</text>
+
+  <!-- TOP LANE: Publish Pipeline -->
+  <rect x="28" y="84" width="864" height="126" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2"/>
+  <text x="44" y="106" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" font-weight="700" fill="#1E40AF">发布与双线构建层</text>
+
+  <rect x="44" y="118" width="180" height="74" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="134" y="146" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="700" fill="#0F172A">Obsidian 本地库</text>
+  <text x="134" y="167" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" fill="#475569">blog/post/ &amp; pages/</text>
+  <text x="134" y="183" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="10.5" fill="#0369A1">drafts 与 offline 自动隔离</text>
+
+  <line x1="224" y1="155" x2="298" y2="155" stroke="#0369A1" stroke-width="2.2" class="flow-blue" marker-end="url(#ab)"/>
+  <text x="261" y="145" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11" font-weight="600" fill="#0369A1">Enveloppe</text>
+
+  <rect x="304" y="118" width="215" height="74" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="411" y="146" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12.5" font-weight="700" fill="#0F172A">sbraveyoung.github.io</text>
+  <text x="411" y="167" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">单一源码仓（Astro 7 + Pagefind）</text>
+  <text x="411" y="183" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" fill="#0F766E">pnpm test &amp;&amp; build &amp;&amp; verify</text>
+
+  <!-- Split to CF Workers Builds & GH Actions -->
+  <path d="M519 142 C565 142, 575 124, 622 124" fill="none" stroke="#0369A1" stroke-width="2" class="flow-blue" marker-end="url(#ab)"/>
+  <path d="M519 168 C565 168, 575 182, 622 182" fill="none" stroke="#0369A1" stroke-width="2" class="flow-blue" marker-end="url(#ab)"/>
+
+  <rect x="628" y="102" width="246" height="44" rx="8" fill="#FFFFFF" stroke="#22C55E" stroke-width="1.4"/>
+  <text x="751" y="122" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12.5" font-weight="700" fill="#15803D">Cloudflare Workers Builds（主站）</text>
+  <text x="751" y="138" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" fill="#475569">sbraveyoung-blog.workers.dev</text>
+
+  <rect x="628" y="156" width="246" height="44" rx="8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="751" y="176" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12.5" font-weight="700" fill="#B45309">GitHub Actions → Pages（备站）</text>
+  <text x="751" y="192" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" fill="#475569">sbraveyoung.github.io（无 CNAME 环）</text>
+
+  <!-- BOTTOM LANE: Runtime Failover -->
+  <rect x="28" y="226" width="864" height="168" rx="12" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1.2"/>
+  <text x="44" y="248" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" font-weight="700" fill="#166534">读者请求与毫秒级自动故障切换层</text>
+
+  <rect x="44" y="280" width="150" height="74" rx="10" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.4"/>
+  <text x="119" y="308" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="700" fill="#0F172A">读者访问</text>
+  <text x="119" y="329" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#15803D">https://sbrave.cn</text>
+  <text x="119" y="346" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="10.5" fill="#475569">www 自动 301 归一</text>
+
+  <line x1="194" y1="317" x2="274" y2="317" stroke="#15803D" stroke-width="2.5" class="flow-green" marker-end="url(#ag)"/>
+  <text x="234" y="306" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11" fill="#166534">Anycast DNS</text>
+
+  <rect x="280" y="266" width="236" height="102" rx="10" fill="#FFFFFF" stroke="#15803D" stroke-width="1.8"/>
+  <text x="398" y="294" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="700" fill="#0F172A">Cloudflare Failover Worker</text>
+  <text x="398" y="315" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" fill="#15803D">sbrave-blog-failover</text>
+  <text x="398" y="335" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11" fill="#475569">1. 优先 Service Binding 直连主站</text>
+  <text x="398" y="353" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11" fill="#B45309">2. 超时 4s 或 5xx 自动切备站</text>
+
+  <!-- Normal Path -->
+  <path d="M516 294 C568 294, 575 280, 622 280" fill="none" stroke="#15803D" stroke-width="2.6" class="flow-green" marker-end="url(#ag)"/>
+  <text x="572" y="274" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="10.5" font-weight="700" fill="#15803D">常态直连</text>
+  <!-- Animated pulse dot on primary path -->
+  <circle r="4.5" fill="#16A34A">
+    <animateMotion dur="1.8s" repeatCount="indefinite" path="M516 294 C568 294, 575 280, 622 280"/>
+  </circle>
+
+  <!-- Failover Path -->
+  <path d="M516 340 C568 340, 575 352, 622 352" fill="none" stroke="#D97706" stroke-width="2.2" class="flow-amber" marker-end="url(#ao)"/>
+  <text x="572" y="368" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="10.5" font-weight="700" fill="#B45309">5xx / &gt;4s 容灾</text>
+
+  <rect x="628" y="256" width="246" height="50" rx="8" fill="#DCFCE7" stroke="#22C55E" stroke-width="1.4"/>
+  <text x="751" y="278" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12.5" font-weight="700" fill="#14532D">主源站（Service Binding 零 1042）</text>
+  <text x="751" y="296" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" fill="#166534">X-Blog-Origin: cloudflare-pages</text>
+
+  <rect x="628" y="324" width="246" height="54" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="751" y="346" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12.5" font-weight="700" fill="#78350F">备源站 &amp; /openstage/ 子站透传</text>
+  <text x="751" y="364" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" fill="#92400E">github-pages-failover / subsite</text>
+</svg>

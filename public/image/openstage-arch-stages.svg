@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 410" width="920" height="410" role="img" aria-label="OpenStage 多屏工作台与不关 SIP 架构图">
+  <defs>
+    <marker id="aos" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#15803D"/></marker>
+  </defs>
+  <rect x="1" y="1" width="918" height="408" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="32" y="40" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="18" font-weight="700" fill="#0F172A">OpenStage 多屏工作台与零依赖架构（全程开启 SIP）</text>
+  <text x="32" y="62" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12.5" fill="#475569">Swift 6 + AppKit / SwiftUI 零第三方依赖，一键同步切换全部显示器，并在系统完整性保护开启下安全隔离窗口</text>
+
+  <!-- Left: Multi-Display Stage Switch -->
+  <rect x="30" y="86" width="420" height="170" rx="12" fill="#FFFFFF" stroke="#15803D" stroke-width="1.6"/>
+  <rect x="30" y="86" width="420" height="32" rx="12" fill="#DCFCE7"/>
+  <text x="46" y="107" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="700" fill="#14532D">多显示器同步工作台（Stages · ⌥1–5 零动画瞬切）</text>
+
+  <!-- Monitor 1 & Monitor 2 -->
+  <rect x="48" y="132" width="180" height="84" rx="8" fill="#F1F5F9" stroke="#64748B" stroke-width="1.3"/>
+  <text x="138" y="150" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" font-weight="700" fill="#0F172A">主显示器（TabStack）</text>
+  <rect x="58" y="158" width="76" height="48" rx="5" fill="#DBEAFE" stroke="#3B82F6"/>
+  <text x="96" y="185" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="10.5" fill="#1E3A8A">代码 + 终端</text>
+  <rect x="142" y="158" width="76" height="48" rx="5" fill="#DCFCE7" stroke="#22C55E"/>
+  <text x="180" y="185" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="10.5" fill="#14532D">浏览器标签组</text>
+
+  <rect x="246" y="132" width="184" height="84" rx="8" fill="#F1F5F9" stroke="#64748B" stroke-width="1.3"/>
+  <text x="338" y="150" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" font-weight="700" fill="#0F172A">副显示器（支持固定常驻）</text>
+  <rect x="258" y="158" width="160" height="48" rx="5" fill="#FEF3C7" stroke="#F59E0B"/>
+  <text x="338" y="185" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="10.5" fill="#78350F">文档 / 聊天 / 调试面板</text>
+
+  <text x="46" y="240" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#166534">非当前工作台窗口收纳至私有 Space，绝不塞到屏幕边缘露白边</text>
+
+  <!-- Right: 3 Window Modes + AI & Snapshots -->
+  <rect x="470" y="86" width="420" height="170" rx="12" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.6"/>
+  <rect x="470" y="86" width="420" height="32" rx="12" fill="#E0F2FE"/>
+  <text x="486" y="107" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="700" fill="#0C4A6E">三种窗口秩序 + 快捷控制面</text>
+  <text x="486" y="140" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• TabStack：可调比例窗格树 + 跨应用标签页 + 四指全屏总览</text>
+  <text x="486" y="164" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• Enhanced Native：保留自由浮动，按 ⌥ 随时叠出 NativeStack</text>
+  <text x="486" y="188" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• SnapDeck 矩阵面板：17 热区 + 键盘 / 鼠标 / 38 种触控板手势</text>
+  <text x="486" y="212" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• Saved Workspaces：保存多屏布局与 7 款浏览器标签页快照</text>
+  <text x="486" y="236" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#0369A1">• ⌥Z 自然语言编排：密钥仅存钥匙串，内置 28 家模型与 Ollama</text>
+
+  <!-- Bottom: 5 Engineering Red Lines -->
+  <rect x="30" y="274" width="860" height="110" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="48" y="299" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="700" fill="#0F172A">不关 SIP 的底层体验护栏（无环 6 模块 SwiftPM 分层）</text>
+
+  <rect x="48" y="314" width="194" height="54" rx="8" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="145" y="336" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" font-weight="700" fill="#0F172A">Per-PID 辅助功能隔离</text>
+  <text x="145" y="355" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="10.5" fill="#475569">单应用卡死不拖垮全局</text>
+
+  <rect x="258" y="314" width="194" height="54" rx="8" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="355" y="336" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" font-weight="700" fill="#0F172A">WindowStashWatchdog</text>
+  <text x="355" y="355" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="10.5" fill="#475569">异常退出自动救回隐藏窗</text>
+
+  <rect x="468" y="314" width="194" height="54" rx="8" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="565" y="336" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" font-weight="700" fill="#0F172A">EDID 硬件指纹连续性</text>
+  <text x="565" y="355" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="10.5" fill="#475569">拔插屏与休眠唤醒自动归位</text>
+
+  <rect x="678" y="314" width="194" height="54" rx="8" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="775" y="336" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" font-weight="700" fill="#0F172A">SymbolicHotKeyGuard</text>
+  <text x="775" y="355" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="10.5" fill="#475569">按需接管并无损归还 ⌘Tab</text>
+</svg>

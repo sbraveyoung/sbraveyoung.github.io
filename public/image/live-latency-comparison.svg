@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 370" width="920" height="370" role="img" aria-label="主流直播传输协议端到端延迟对比图">
+  <rect x="1" y="1" width="918" height="368" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="32" y="40" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="18" font-weight="700" fill="#0F172A">主流直播传输协议端到端延迟与底层瓶颈对比</text>
+  <text x="32" y="62" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12.5" fill="#475569">从传统切片缓存（秒级）下探到实时互动（百毫秒级），核心分水岭在于传输层是否摆脱 TCP 队头阻塞与大块切片等待</text>
+
+  <!-- Axis labels -->
+  <line x1="210" y1="92" x2="210" y2="305" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="210" y1="305" x2="870" y2="305" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="210" y="325" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" fill="#64748B">0s</text>
+  <text x="342" y="325" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" fill="#64748B">1s</text>
+  <text x="474" y="325" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" fill="#64748B">3s</text>
+  <text x="630" y="325" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" fill="#64748B">6s</text>
+  <text x="840" y="325" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" fill="#64748B">15s+</text>
+
+  <!-- Vertical grid lines -->
+  <line x1="342" y1="92" x2="342" y2="305" stroke="#E2E8F0" stroke-dasharray="4 4"/>
+  <line x1="474" y1="92" x2="474" y2="305" stroke="#E2E8F0" stroke-dasharray="4 4"/>
+  <line x1="630" y1="92" x2="630" y2="305" stroke="#E2E8F0" stroke-dasharray="4 4"/>
+
+  <!-- Bar 1: HLS -->
+  <text x="196" y="122" text-anchor="end" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13" font-weight="700" fill="#1E293B">传统 HLS</text>
+  <text x="196" y="138" text-anchor="end" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" fill="#64748B">TCP · TS 整块切片</text>
+  <rect x="210" y="106" width="620" height="34" rx="7" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.2"/>
+  <text x="224" y="128" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" font-weight="600" fill="#991B1B">6 – 15s+（切片生成 + CDN 缓存 + 播放端缓冲 3 片）</text>
+
+  <!-- Bar 2: RTMP / HTTP-FLV -->
+  <text x="196" y="176" text-anchor="end" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13" font-weight="700" fill="#1E293B">RTMP / HTTP-FLV</text>
+  <text x="196" y="192" text-anchor="end" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" fill="#64748B">TCP · 流式传输</text>
+  <rect x="210" y="160" width="415" height="34" rx="7" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="224" y="182" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" font-weight="600" fill="#92400E">2 – 8s（受限于 GOP 缓存与 TCP 弱网队头阻塞）</text>
+
+  <!-- Bar 3: LL-HLS / CMAF -->
+  <text x="196" y="230" text-anchor="end" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13" font-weight="700" fill="#1E293B">LL-HLS / QUIC</text>
+  <text x="196" y="246" text-anchor="end" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" fill="#64748B">子分片 / UDP 通用传输</text>
+  <rect x="210" y="214" width="260" height="34" rx="7" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="224" y="236" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" font-weight="600" fill="#1E40AF">1 – 3s（CDN 友好，但仍难破秒级天花板）</text>
+
+  <!-- Bar 4: WebRTC / RTS / 快直播 -->
+  <text x="196" y="284" text-anchor="end" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13" font-weight="700" fill="#15803D">WebRTC / 快直播 / RTS</text>
+  <text x="196" y="300" text-anchor="end" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" fill="#15803D">UDP · 专为多媒体设计</text>
+  <rect x="210" y="268" width="110" height="34" rx="7" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.6"/>
+  <text x="330" y="290" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" font-weight="700" fill="#14532D">100 – 400ms（允许可控丢包 + NACK/FEC + 端到端拥塞反馈）</text>
+
+  <text x="32" y="352" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#64748B">结论：连麦 PK、直播带货与在线教育等强互动场景，WebRTC 及其云厂商演进方案（快直播 / RTS）仍是当前唯一落到百毫秒级的路线。</text>
+</svg>

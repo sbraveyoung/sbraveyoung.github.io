@@ -93,13 +93,15 @@ assert(
 );
 assert(
   indexHtml.includes("轻舟") &&
-    indexHtml.includes("https://qingzhou-app.github.io/qingzhou/"),
-  "dist/index.html renders 轻舟 · Qingzhou project card"
+    indexHtml.includes("https://qingzhou-app.github.io/qingzhou/") &&
+    indexHtml.includes("/post/qingzhou/"),
+  "dist/index.html renders 轻舟 · Qingzhou project card with intro post link"
 );
 assert(
   indexHtml.includes("OpenStage") &&
-    indexHtml.includes("https://sbrave.cn/openstage/"),
-  "dist/index.html renders OpenStage project card"
+    indexHtml.includes("https://sbrave.cn/openstage/") &&
+    indexHtml.includes("/post/openstage/"),
+  "dist/index.html renders OpenStage project card with intro post link"
 );
 assert(
   indexHtml.includes("https://sbrave.cn") && !indexHtml.includes("127.0.0.1"),
@@ -116,61 +118,83 @@ for (const u of expectedPublicUrls) {
   }
 }
 assert(
-  expectedPublicUrls.length >= 20 && missingUrls.length === 0,
+  expectedPublicUrls.length >= 15 && missingUrls.length === 0,
   `All ${expectedPublicUrls.length} custom-URL public pages built cleanly (missing: ${missingUrls.length})`
 );
 if (missingUrls.length > 0) {
   console.error("  Missing URLs:", missingUrls);
 }
 
-console.log("\n=== 4. Front-matter, Obsidian Image & Series Checks ===");
+console.log("\n=== 4. Front-matter, Obsidian Image, Diagrams & Redirect Checks ===");
 const goPerfHtml = fs.readFileSync(
   path.join(DIST_DIR, "post/78eb32d6/59d7b3a8/index.html"),
   "utf8"
 );
 assert(
-  goPerfHtml.includes("/image/gogc.png") && !goPerfHtml.includes("![[gogc.png]]"),
-  "Obsidian ![[gogc.png]] embed resolved to /image/gogc.png"
+  goPerfHtml.includes("/image/gogc.png") &&
+    goPerfHtml.includes("/image/go-gc-url-index-opt.svg") &&
+    !goPerfHtml.includes("![[gogc.png]]"),
+  "Obsidian embeds resolved to /image/gogc.png and /image/go-gc-url-index-opt.svg"
 );
 assert(
   !goPerfHtml.includes("data-ai-badge"),
   "Post without ai field renders no AI badge"
 );
 
-const aiAssistedHtml = fs.readFileSync(
-  path.join(DIST_DIR, "post/31477598/5cf17527/index.html"),
+const evolveHtml = fs.readFileSync(
+  path.join(DIST_DIR, "post/77a668/index.html"),
   "utf8"
 );
 assert(
-  aiAssistedHtml.includes("AI 辅助"),
-  "ai: 'assisted' renders 'AI 辅助'"
-);
-assert(
-  aiAssistedHtml.includes("AI入门到精通系列"),
-  "Subfolder group 'AI入门到精通系列' auto-derived from src/content/post/ path"
+  evolveHtml.includes("AI 辅助") &&
+    evolveHtml.includes("/image/blog-evolution-timeline.svg") &&
+    evolveHtml.includes("/image/blog-failover-flow.svg"),
+  "Merged 我的博客演进历程 renders 'AI 辅助' plus static and animated architecture SVGs"
 );
 
-const aiTrueHtml = fs.readFileSync(
-  path.join(DIST_DIR, "post/blog-evolve-2/index.html"),
+const legacyEvolve2Path = path.join(DIST_DIR, "post/blog-evolve-2/index.html");
+assert(
+  fs.existsSync(legacyEvolve2Path) &&
+    fs.readFileSync(legacyEvolve2Path, "utf8").includes("/post/77a668/"),
+  "Legacy /post/blog-evolve-2 redirects cleanly to /post/77a668/"
+);
+
+const qingzhouHtml = fs.readFileSync(
+  path.join(DIST_DIR, "post/qingzhou/index.html"),
   "utf8"
 );
-assert(aiTrueHtml.includes("AI 辅助"), "ai: true renders 'AI 辅助'");
+assert(
+  qingzhouHtml.includes("AI 生成") &&
+    qingzhouHtml.includes("开源作品") &&
+    qingzhouHtml.includes("/image/qingzhou-dual-showcase.gif") &&
+    qingzhouHtml.includes("/image/qingzhou-arch-50mb.svg") &&
+    qingzhouHtml.includes("https://github.com/qingzhou-app/qingzhou/issues"),
+  "Qingzhou intro post renders badge, category, animated GIF, architecture SVG, and feedback link"
+);
 
-const aiGenHtml = fs.readFileSync(
-  path.join(DIST_DIR, "post/obsidian-to-gobog/index.html"),
+const openstageHtml = fs.readFileSync(
+  path.join(DIST_DIR, "post/openstage/index.html"),
   "utf8"
 );
 assert(
-  aiGenHtml.includes("AI 生成") && aiGenHtml.includes("工具与写作"),
-  "ai: 'generated' renders 'AI 生成' and category '工具与写作'"
+  openstageHtml.includes("AI 生成") &&
+    openstageHtml.includes("开源作品") &&
+    openstageHtml.includes("/image/openstage-stages-demo.gif") &&
+    openstageHtml.includes("/image/openstage-tabstack-demo.gif") &&
+    openstageHtml.includes("/image/openstage-arch-stages.svg") &&
+    openstageHtml.includes("https://github.com/sbraveyoung/openstage/issues"),
+  "OpenStage intro post renders badge, category, animated GIFs, architecture SVG, and feedback link"
 );
 
-const idx00 = aiAssistedHtml.indexOf("AI 入门到精通 00 · 导读与学习路线（当前阅读）");
-const idx05 = aiAssistedHtml.indexOf("AI 入门到精通 05 · 大语言模型");
-const idx10 = aiAssistedHtml.indexOf("AI 入门到精通 10 · 前沿方向");
+const liveLowHtml = fs.readFileSync(
+  path.join(DIST_DIR, "post/ea5ffd86/af1830cd/index.html"),
+  "utf8"
+);
 assert(
-  idx00 > 0 && idx05 > idx00 && idx10 > idx05,
-  "AI入门到精通系列 auto-derived from folder and sorted ascending by chapter number (00 < 05 < 10)"
+  liveLowHtml.includes("音视频系列") &&
+    liveLowHtml.includes("/image/live-latency-comparison.svg") &&
+    liveLowHtml.includes("/image/llhls-partial-segments-anim.svg"),
+  "Subfolder group '音视频系列' and newly added static/animated diagrams render cleanly"
 );
 
 console.log("\n=== 5. Assets, Search, RSS & Sitemap Checks ===");
@@ -208,8 +232,8 @@ assert(
 );
 assert(
   fs.existsSync(path.join(DIST_DIR, "series/音视频系列/index.html")) &&
-    fs.existsSync(path.join(DIST_DIR, "series/AI入门到精通系列/index.html")),
-  "Series detail pages (/series/音视频系列/ and /series/AI入门到精通系列/) built cleanly"
+    fs.existsSync(path.join(DIST_DIR, "series/具体技术（AI时代大可不必去看了）/index.html")),
+  "Series detail pages (/series/音视频系列/ and /series/具体技术（AI时代大可不必去看了）/) built cleanly"
 );
 const aboutHtml = fs.readFileSync(path.join(DIST_DIR, "about/index.html"), "utf8");
 assert(

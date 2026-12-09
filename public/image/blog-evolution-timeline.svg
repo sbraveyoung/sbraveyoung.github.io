@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 390" width="920" height="390" role="img" aria-label="博客十年五阶段演进路线图">
+  <defs>
+    <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#64748B"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="918" height="388" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="32" y="42" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="19" font-weight="700" fill="#0F172A">个人博客十年演进全景（2016 – 2026）</text>
+  <text x="32" y="65" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13" fill="#475569">从托管平台到自研四仓，再回到社区生态双活与 AI 时代「去术留道」的内容减法</text>
+
+  <!-- Timeline rail -->
+  <line x1="65" y1="108" x2="855" y2="108" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Stage 1 -->
+  <circle cx="110" cy="108" r="9" fill="#64748B"/>
+  <text x="110" y="92" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#475569">2016–2017</text>
+  <rect x="30" y="132" width="160" height="196" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="30" y="132" width="160" height="30" rx="12" fill="#E2E8F0"/>
+  <text x="110" y="152" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13" font-weight="700" fill="#1E293B">阶段一 · 托管与 Hexo</text>
+  <text x="44" y="185" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• CSDN 开箱即用</text>
+  <text x="44" y="208" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• 云服务器 WordPress</text>
+  <text x="44" y="231" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• Hexo + Nginx 容器</text>
+  <text x="44" y="254" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• 境外 CDN + 手动灾备</text>
+  <text x="44" y="277" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• 企业微信自动推送工具</text>
+  <text x="44" y="310" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11" fill="#64748B">痛点：插件慢 / 切备手动</text>
+
+  <!-- Stage 2 -->
+  <circle cx="285" cy="108" r="9" fill="#0369A1"/>
+  <text x="285" y="92" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#0369A1">2018–2025</text>
+  <rect x="205" y="132" width="160" height="196" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/>
+  <rect x="205" y="132" width="160" height="30" rx="12" fill="#DBEAFE"/>
+  <text x="285" y="152" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13" font-weight="700" fill="#1E3A8A">阶段二 · 自研 gobog v1</text>
+  <text x="219" y="185" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• 纯 Go 轻量 HTTP 服务</text>
+  <text x="219" y="208" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• 零 MySQL / 零 PHP</text>
+  <text x="219" y="231" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• 只认 Markdown 正文</text>
+  <text x="219" y="254" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• 目录即专栏文件系统观</text>
+  <text x="219" y="277" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• 云服务器 Docker 部署</text>
+  <text x="219" y="310" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11" fill="#64748B">痛点：发版重启 / 续费贵</text>
+
+  <!-- Stage 3 -->
+  <circle cx="460" cy="108" r="9" fill="#0F766E"/>
+  <text x="460" y="92" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#0F766E">2026 春</text>
+  <rect x="380" y="132" width="160" height="196" rx="12" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.2"/>
+  <rect x="380" y="132" width="160" height="30" rx="12" fill="#CCFBF1"/>
+  <text x="460" y="152" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13" font-weight="700" fill="#134E4A">阶段三 · 四仓静态流水线</text>
+  <text x="394" y="185" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• 写作迁入 Obsidian</text>
+  <text x="394" y="208" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• gobog-obsidian 插件</text>
+  <text x="394" y="231" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• 私有 blog 仓 + Dispatch</text>
+  <text x="394" y="254" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• 固定 URL 与 AI 角标</text>
+  <text x="394" y="277" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• GitHub Pages 托管</text>
+  <text x="394" y="310" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11" fill="#64748B">痛点：自维护复利太高</text>
+
+  <!-- Stage 4 -->
+  <circle cx="635" cy="108" r="9" fill="#1D4ED8"/>
+  <text x="635" y="92" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#1D4ED8">2026 冬</text>
+  <rect x="555" y="132" width="160" height="196" rx="12" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.5"/>
+  <rect x="555" y="132" width="160" height="30" rx="12" fill="#DBEAFE"/>
+  <text x="635" y="152" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13" font-weight="700" fill="#1E3A8A">阶段四 · 社区生态双活</text>
+  <text x="569" y="185" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• 归档自研双仓轻装上阵</text>
+  <text x="569" y="208" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• Enveloppe 单向推送</text>
+  <text x="569" y="231" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• Astro 7 + Pagefind 检索</text>
+  <text x="569" y="254" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• Cloudflare + GH 双活</text>
+  <text x="569" y="277" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• 砍 13 个冗余元数据</text>
+  <text x="569" y="310" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11" fill="#1D4ED8">收益：维护代码归零</text>
+
+  <!-- Stage 5 -->
+  <circle cx="810" cy="108" r="9" fill="#B45309"/>
+  <text x="810" y="92" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#B45309">AI 时代</text>
+  <rect x="730" y="132" width="160" height="196" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <rect x="730" y="132" width="160" height="30" rx="12" fill="#FEF3C7"/>
+  <text x="810" y="152" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13" font-weight="700" fill="#92400E">阶段五 · 去术留道</text>
+  <text x="744" y="185" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• 131 篇旧题解移入 offline</text>
+  <text x="744" y="208" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• 保留一线工程取舍与代价</text>
+  <text x="744" y="231" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• 保留真实事故与人生切片</text>
+  <text x="744" y="254" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• 独立开源作品自有主场</text>
+  <text x="744" y="277" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#334155">• post / drafts / offline</text>
+  <text x="744" y="310" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11" fill="#B45309">本质：回归活人思考存档</text>
+
+  <text x="32" y="366" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#64748B">核心不变的两件事：纯文本 Markdown 源文件始终掌握在自己手里；已对外发布的永久链接契约始终不断。</text>
+</svg>

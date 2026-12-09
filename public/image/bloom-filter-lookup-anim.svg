@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 385" width="920" height="385" role="img" aria-label="布隆过滤器多位哈希映射与误判不对称性动图">
+  <style>
+    @keyframes hiAmber { 0%, 48% { opacity: 1; } 52%, 100% { opacity: 0.22; } }
+    @keyframes hiRed { 0%, 48% { opacity: 0.22; } 52%, 100% { opacity: 1; } }
+    .q-pos { animation: hiAmber 4.6s ease-in-out infinite; }
+    .q-neg { animation: hiRed 4.6s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .q-pos, .q-neg { animation: none; opacity: 1; }
+    }
+  </style>
+  <rect x="1" y="1" width="918" height="383" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="32" y="40" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="18" font-weight="700" fill="#0F172A">布隆过滤器查询原理：k 个哈希探测与「存在误判 / 绝不漏判」</text>
+  <text x="32" y="62" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12.5" fill="#475569">集合已插入元素后将对应位数组置 1；查询时按同样 k=3 个哈希函数检查对应比特位</text>
+
+  <!-- Bit array header -->
+  <text x="460" y="198" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" font-weight="700" fill="#475569">位数组 Bit Array（m = 12，深蓝为已置 1，白底为 0）</text>
+
+  <!-- 12 bits: indices 0..11, set bits at 1, 3, 5, 8, 10 -->
+  <g transform="translate(88, 208)">
+    <!-- 0 -->
+    <rect x="0" y="0" width="58" height="44" rx="6" fill="#FFFFFF" stroke="#94A3B8"/><text x="29" y="28" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="15" fill="#64748B">0</text><text x="29" y="58" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" fill="#94A3B8">0</text>
+    <!-- 1 -->
+    <rect x="62" y="0" width="58" height="44" rx="6" fill="#1D4ED8" stroke="#1E40AF"/><text x="91" y="28" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="15" font-weight="700" fill="#FFFFFF">1</text><text x="91" y="58" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" fill="#1D4ED8">1</text>
+    <!-- 2 -->
+    <rect x="124" y="0" width="58" height="44" rx="6" fill="#FFFFFF" stroke="#94A3B8"/><text x="153" y="28" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="15" fill="#64748B">0</text><text x="153" y="58" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" fill="#94A3B8">2</text>
+    <!-- 3 -->
+    <rect x="186" y="0" width="58" height="44" rx="6" fill="#1D4ED8" stroke="#1E40AF"/><text x="215" y="28" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="15" font-weight="700" fill="#FFFFFF">1</text><text x="215" y="58" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" fill="#1D4ED8">3</text>
+    <!-- 4 -->
+    <rect x="248" y="0" width="58" height="44" rx="6" fill="#FFFFFF" stroke="#94A3B8"/><text x="277" y="28" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="15" fill="#64748B">0</text><text x="277" y="58" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" fill="#94A3B8">4</text>
+    <!-- 5 -->
+    <rect x="310" y="0" width="58" height="44" rx="6" fill="#1D4ED8" stroke="#1E40AF"/><text x="339" y="28" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="15" font-weight="700" fill="#FFFFFF">1</text><text x="339" y="58" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" fill="#1D4ED8">5</text>
+    <!-- 6 -->
+    <rect x="372" y="0" width="58" height="44" rx="6" fill="#FFFFFF" stroke="#94A3B8"/><text x="401" y="28" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="15" fill="#64748B">0</text><text x="401" y="58" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" fill="#94A3B8">6</text>
+    <!-- 7 (0 hit!) -->
+    <rect x="434" y="0" width="58" height="44" rx="6" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.8"/><text x="463" y="28" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="15" font-weight="700" fill="#DC2626">0</text><text x="463" y="58" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" fill="#DC2626">7</text>
+    <!-- 8 -->
+    <rect x="496" y="0" width="58" height="44" rx="6" fill="#1D4ED8" stroke="#1E40AF"/><text x="525" y="28" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="15" font-weight="700" fill="#FFFFFF">1</text><text x="525" y="58" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" fill="#1D4ED8">8</text>
+    <!-- 9 -->
+    <rect x="558" y="0" width="58" height="44" rx="6" fill="#FFFFFF" stroke="#94A3B8"/><text x="587" y="28" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="15" fill="#64748B">0</text><text x="587" y="58" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" fill="#94A3B8">9</text>
+    <!-- 10 -->
+    <rect x="620" y="0" width="58" height="44" rx="6" fill="#1D4ED8" stroke="#1E40AF"/><text x="649" y="28" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="15" font-weight="700" fill="#FFFFFF">1</text><text x="649" y="58" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" fill="#1D4ED8">10</text>
+    <!-- 11 -->
+    <rect x="682" y="0" width="58" height="44" rx="6" fill="#FFFFFF" stroke="#94A3B8"/><text x="711" y="28" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="15" fill="#64748B">0</text><text x="711" y="58" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" fill="#94A3B8">11</text>
+  </g>
+
+  <!-- Query A (Top Left - Possible Hit / False Positive) -->
+  <g class="q-pos">
+    <rect x="44" y="84" width="380" height="72" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+    <text x="62" y="109" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13" font-weight="700" fill="#92400E">查询 X：h1→1, h2→5, h3→8（三位全为 1）</text>
+    <text x="62" y="133" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#B45309">结论：可能存在（这些 1 也可能是别的键碰撞置位的）</text>
+    <path d="M160 156 L179 206" stroke="#D97706" stroke-width="2" stroke-dasharray="5 3"/>
+    <path d="M234 156 L427 206" stroke="#D97706" stroke-width="2" stroke-dasharray="5 3"/>
+    <path d="M310 156 L613 206" stroke="#D97706" stroke-width="2" stroke-dasharray="5 3"/>
+  </g>
+
+  <!-- Query B (Top Right - Definite Miss) -->
+  <g class="q-neg">
+    <rect x="496" y="84" width="380" height="72" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/>
+    <text x="514" y="109" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13" font-weight="700" fill="#991B1B">查询 Y：h1→3, h2→7, h3→10（第 7 位为 0）</text>
+    <text x="514" y="133" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#B91C1C">结论：100% 必定不存在（直接拦截，不查底层库）</text>
+    <path d="M560 156 L303 206" stroke="#DC2626" stroke-width="2" stroke-dasharray="5 3"/>
+    <path d="M640 156 L551 206" stroke="#DC2626" stroke-width="2.4"/>
+    <path d="M720 156 L737 206" stroke="#DC2626" stroke-width="2" stroke-dasharray="5 3"/>
+  </g>
+
+  <text x="32" y="346" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12" fill="#475569">工程价值：用极小内存挡住 99% 以上缓存穿透与垃圾 URL 重复抓取；只要容忍极低误判率，吞吐和空间收益极大。</text>
+</svg>

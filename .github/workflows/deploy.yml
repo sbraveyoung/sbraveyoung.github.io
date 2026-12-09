@@ -52,16 +52,16 @@ jobs:
       - name: Prepare GitHub Pages bundle
         if: github.event_name != 'pull_request'
         env:
-          DISABLE_CNAME: ${{ vars.DISABLE_GH_PAGES_CNAME }}
+          ENABLE_CNAME: ${{ vars.ENABLE_GH_PAGES_CNAME }}
         run: |
           rm -rf dist-gh-pages
           cp -a dist dist-gh-pages
-          if [ "$DISABLE_CNAME" != "true" ]; then
+          if [ "$ENABLE_CNAME" = "true" ]; then
             printf 'sbrave.cn\n' > dist-gh-pages/CNAME
-            echo "Keeping dist-gh-pages/CNAME=sbrave.cn (set repo variable DISABLE_GH_PAGES_CNAME=true after Cloudflare Worker cutover)."
+            echo "ENABLE_GH_PAGES_CNAME=true: keeping dist-gh-pages/CNAME=sbrave.cn."
           else
             rm -f dist-gh-pages/CNAME
-            echo "DISABLE_GH_PAGES_CNAME=true: serving GitHub Pages directly at sbraveyoung.github.io for Worker failover."
+            echo "Default failover mode: serving GitHub Pages directly at sbraveyoung.github.io without CNAME redirect loop."
           fi
 
       - name: Upload GitHub Pages artifact

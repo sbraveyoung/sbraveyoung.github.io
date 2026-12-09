@@ -16,6 +16,7 @@ export default defineAstroPaperConfig({
       {
         name: "轻舟 · Qingzhou",
         url: "https://qingzhou-app.github.io/qingzhou/",
+        postUrl: "/post/qingzhou/",
         description:
           "原生 iOS / macOS VPN 客户端，基于 SwiftUI 与 xray-core，开源自托管。",
         tag: "iOS · macOS",
@@ -23,6 +24,7 @@ export default defineAstroPaperConfig({
       {
         name: "OpenStage",
         url: "https://sbrave.cn/openstage/",
+        postUrl: "/post/openstage/",
         description:
           "原生 macOS 多显示器工作台与 TabStack 平铺窗口管理，Swift 6 零依赖。",
         tag: "macOS",

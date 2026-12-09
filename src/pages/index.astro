@@ -190,15 +190,17 @@ const rssHref = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`;
           </div>
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {site.projects.map((project, idx) => (
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
+              <div
                 class="group bg-surface border-border hover:border-accent/60 flex flex-col justify-between rounded-xl border p-5 transition-colors duration-200"
               >
                 <div>
                   <div class="flex items-start justify-between gap-3">
-                    <div class="flex items-center gap-2.5">
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="flex items-center gap-2.5"
+                    >
                       <span
                         aria-hidden="true"
                         class="bg-surface-subtle border-border text-accent inline-flex size-9 shrink-0 items-center justify-center rounded-lg border"
@@ -236,7 +238,7 @@ const rssHref = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`;
                       <h3 class="text-foreground group-hover:text-accent text-lg font-semibold tracking-tight transition-colors">
                         {project.name}
                       </h3>
-                    </div>
+                    </a>
                     {project.tag && (
                       <span class="border-border bg-surface-subtle text-muted-foreground shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-xs">
                         {project.tag}
@@ -247,11 +249,27 @@ const rssHref = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`;
                     {project.description}
                   </p>
                 </div>
-                <span class="text-muted-foreground group-hover:text-accent mt-4 inline-flex items-center gap-1 text-xs font-medium transition-colors">
-                  <span>访问主页</span>
-                  <span aria-hidden="true">↗</span>
-                </span>
-              </a>
+                <div class="mt-4 flex flex-wrap items-center gap-4 text-xs font-medium">
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-muted-foreground hover:text-accent inline-flex items-center gap-1 transition-colors"
+                  >
+                    <span>访问主页</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  {project.postUrl && (
+                    <a
+                      href={project.postUrl}
+                      class="text-accent hover:underline inline-flex items-center gap-1 underline-offset-4 transition-colors"
+                    >
+                      <span>设计文章</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  )}
+                </div>
+              </div>
             ))}
           </div>
         </section>

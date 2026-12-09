@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 370" width="920" height="370" role="img" aria-label="Docker 镜像分层共享与写时复制原理图">
+  <defs>
+    <marker id="adc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#0369A1"/></marker>
+  </defs>
+  <rect x="1" y="1" width="918" height="368" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="32" y="40" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="18" font-weight="700" fill="#0F172A">Docker 镜像分层共享与写时复制（Copy-on-Write）原理</text>
+  <text x="32" y="62" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12.5" fill="#475569">容器 A 与容器 B 共享只读底层 S（含原始文件 f）；修改 f 时各自在顶部可写层拷贝改写，互不污染下层</text>
+
+  <!-- Container A & B writable layers -->
+  <rect x="90" y="92" width="320" height="82" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="250" y="118" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="700" fill="#1E3A8A">容器 A 可写顶层（Read / Write）</text>
+  <rect x="122" y="130" width="256" height="32" rx="6" fill="#FFFFFF" stroke="#60A5FA"/>
+  <text x="250" y="151" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" fill="#1D4ED8">拷贝并修改 f → f_A（覆盖下层可见）</text>
+
+  <rect x="510" y="92" width="320" height="82" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.6"/>
+  <text x="670" y="118" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="700" fill="#14532D">容器 B 可写顶层（Read / Write）</text>
+  <rect x="542" y="130" width="256" height="32" rx="6" fill="#FFFFFF" stroke="#4ADE80"/>
+  <text x="670" y="151" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" fill="#15803D">拷贝并修改 f → f_B（与 A 完全隔离）</text>
+
+  <!-- Copy-up arrows -->
+  <path d="M350 218 L270 178" stroke="#0369A1" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#adc)"/>
+  <path d="M570 218 L650 178" stroke="#0369A1" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#adc)"/>
+  <text x="460" y="202" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" font-weight="600" fill="#0369A1">写时复制（Copy-on-Write）</text>
+
+  <!-- Shared Layer S -->
+  <rect x="90" y="220" width="740" height="58" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <text x="460" y="245" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="700" fill="#92400E">共享只读镜像层 S（OS 发行版与基础依赖库 · Read-Only）</text>
+  <text x="460" y="266" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11.5" fill="#B45309">原始文件 f 始终保持只读不变，供多个镜像与容器共用，大幅压缩磁盘体积</text>
+
+  <!-- Kernel layer -->
+  <rect x="90" y="294" width="740" height="48" rx="10" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+  <text x="460" y="323" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="700" fill="#1E293B">宿主机共享 Linux Kernel 层（Namespace 隔离 + Cgroups 资源限制）</text>
+</svg>

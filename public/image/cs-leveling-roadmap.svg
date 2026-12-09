@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 360" width="920" height="360" role="img" aria-label="程序员校招与技术练级三阶段路线图">
+  <defs>
+    <marker id="acs" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#0369A1"/></marker>
+  </defs>
+  <rect x="1" y="1" width="918" height="358" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="32" y="40" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="18" font-weight="700" fill="#0F172A">程序员校园技术练级三段式路线图</text>
+  <text x="32" y="62" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12.5" fill="#475569">夯实底层基础打败 80% 对手，再靠可验证的作品与代码量拉开核心差距</text>
+
+  <!-- Stage 1 -->
+  <rect x="30" y="90" width="265" height="225" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+  <rect x="30" y="90" width="265" height="34" rx="12" fill="#DBEAFE"/>
+  <text x="162" y="112" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="14" font-weight="700" fill="#1E3A8A">一 · 基础储备（广度 + 深度）</text>
+  <text x="46" y="150" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12.5" fill="#334155">• 经典书精读 2–4 遍（CSAPP /</text>
+  <text x="58" y="170" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12.5" fill="#334155">Effective C++ / 高性能网络）</text>
+  <text x="46" y="198" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12.5" fill="#334155">• 数据结构与核心代码手敲 3 遍</text>
+  <text x="46" y="226" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12.5" fill="#334155">• 遇忘不单查一点，回看一整章</text>
+  <text x="46" y="254" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12.5" fill="#334155">• 拓展 MySQL / Redis / 一致性哈希</text>
+  <text x="46" y="295" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" font-weight="600" fill="#1D4ED8">目标：无他，唯手熟尔</text>
+
+  <line x1="295" y1="202" x2="323" y2="202" stroke="#0369A1" stroke-width="2.2" marker-end="url(#acs)"/>
+
+  <!-- Stage 2 -->
+  <rect x="328" y="90" width="265" height="225" rx="12" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.5"/>
+  <rect x="328" y="90" width="265" height="34" rx="12" fill="#CCFBF1"/>
+  <text x="460" y="112" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="14" font-weight="700" fill="#134E4A">二 · 打造核心竞争力</text>
+  <text x="344" y="150" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12.5" fill="#334155">• 暑假 40 天日更博客梳理体系</text>
+  <text x="344" y="178" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12.5" fill="#334155">• 独立项目 + 深度优化（Web 服务</text>
+  <text x="356" y="198" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12.5" fill="#334155">I/O 复用 / 自建校招管理工具）</text>
+  <text x="344" y="226" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12.5" fill="#334155">• 可量化的 GitHub 与 6W 行代码</text>
+  <text x="344" y="254" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12.5" fill="#334155">• 两个月刷透 67 道《剑指 Offer》</text>
+  <text x="344" y="295" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" font-weight="600" fill="#0F766E">目标：让简历条目可点击验证</text>
+
+  <line x1="593" y1="202" x2="621" y2="202" stroke="#0369A1" stroke-width="2.2" marker-end="url(#acs)"/>
+
+  <!-- Stage 3 -->
+  <rect x="626" y="90" width="264" height="225" rx="12" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.5"/>
+  <rect x="626" y="90" width="264" height="34" rx="12" fill="#FEF3C7"/>
+  <text x="758" y="112" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="14" font-weight="700" fill="#92400E">三 · 校招与复盘闭环</text>
+  <text x="642" y="150" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12.5" fill="#334155">• 提前半年动笔，以简历倒推复习</text>
+  <text x="642" y="178" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12.5" fill="#334155">• 2–3 月冲刺春招实习积累真经验</text>
+  <text x="642" y="206" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12.5" fill="#334155">• 现场录音 / 在线录屏，当天补洞</text>
+  <text x="642" y="234" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12.5" fill="#334155">• 养成 Vim / Markdown / 英语读</text>
+  <text x="654" y="254" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="12.5" fill="#334155">一手文档与独立检索的长期习惯</text>
+  <text x="642" y="295" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" font-weight="600" fill="#B45309">目标：用结果验证每一步投入</text>
+
+  <text x="32" y="342" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#64748B">附注：具体刷题与查文档的方式在 AI 时代已有变化，但「精读理解 + 动手做真项目 + 复盘闭环」的底层路径没有过时。</text>
+</svg>

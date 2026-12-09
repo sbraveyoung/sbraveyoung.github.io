@@ -57,6 +57,11 @@ const SERIES_META: Record<string, { description: string; priority: number }> = {
     description: "剖析数据库索引结构、事务机制与隔离级别核心原理。",
     priority: 9,
   },
+  "具体技术（AI时代大可不必去看了）": {
+    description:
+      "早期写下的工具与算法入门笔记；大模型时代已无需专程查阅，仅作个人历史留档。",
+    priority: 90,
+  },
 };
 
 /**

@@ -2,7 +2,7 @@
 title: golang 性能优化实践
 url: /post/78eb32d6/59d7b3a8
 create_time: 2020-04-30 21:00:00
-updated_time: 2026-06-08 23:20:49
+updated_time: "2026-12-09 19:08:57"
 description: 总结 Go 服务端业务落地中的性能分析与调优实战，覆盖 pprof 定位、内存分配、GC 调优与并发优化经验。
 tags:
   - Go
@@ -168,11 +168,11 @@ func GetSlice() (slice []Buffer, putFunc func(giveUpSlice []Buffer))
 
 ### 四、效果对比
 
+![[go-gc-url-index-opt.svg]]
+
 | 指标                 | 优化前  | 优化后   |
 | :------------------- | :------ | :------- |
 | GC 触发间隔          | 5s 左右 | 50s 左右 |
 | 服务响应时间 99 分位 | 100ms   | 25ms     |
 
 可以看出，不管是从底层的 GC 的触发次数，还是业务层的接口响应时间，都有较大幅度的提升。
-
-【完】

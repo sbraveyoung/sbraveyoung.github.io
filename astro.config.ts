@@ -22,6 +22,10 @@ import config from "./astro-paper.config";
 
 export default defineConfig({
   site: config.site.url,
+  redirects: {
+    "/post/blog-evolve-2": "/post/77a668/",
+    "/post/blog-evolve-3": "/post/77a668/",
+  },
   integrations: [
     mdx(),
     sitemap({
