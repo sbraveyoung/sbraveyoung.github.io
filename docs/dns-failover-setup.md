@@ -46,6 +46,8 @@
 
 ## 第三步：部署 Cloudflare Worker 主备路由脚本
 
+> **说明**：当主站部署在 Cloudflare Workers Static Assets（`https://sbraveyoung-blog.sbraveyoung.workers.dev`）时，`cloudflare/failover-worker/wrangler.toml` 已通过 `[[services]]` 配置 `PRIMARY_BLOG -> sbraveyoung-blog` 的 **Service Binding（同账号 Worker 内部直连绑定）**，避免同账号互调 `.workers.dev` 触发 Cloudflare Error 1042。
+
 在本地仓库根目录执行：
 
 ```bash
@@ -73,13 +75,13 @@ npx wrangler deploy
 ## 第五步：实测验证
 
 ```bash
-# 1. 验证主站命中 Cloudflare Pages（X-Blog-Origin: cloudflare-pages）
+# 1. 验证主站命中 Cloudflare 主源（X-Blog-Origin: cloudflare-pages，经 PRIMARY_BLOG Service Binding 内部直连 sbraveyoung-blog.sbraveyoung.workers.dev）
 curl -I https://sbrave.cn/
 
 # 2. 验证 www 规范跳转至主域名（301 -> https://sbrave.cn/）
 curl -I https://www.sbrave.cn/
 
-# 3. 验证 OpenStage（已接 CF Pages 时返回 cloudflare-pages-openstage，否则 github-pages-subsite）
+# 3. 验证 OpenStage（已接 CF 主站时返回 cloudflare-pages-openstage，否则 github-pages-subsite）
 curl -I https://sbrave.cn/openstage/
 
 # 4. 验证 GitHub Pages 备站直连可用（应急兜底入口）

@@ -1,6 +1,6 @@
 const DEFAULT_CONFIG = {
   PUBLIC_ORIGIN: "https://sbrave.cn",
-  PRIMARY_ORIGIN: "https://sbraveyoung-blog.pages.dev",
+  PRIMARY_ORIGIN: "https://sbraveyoung-blog.sbraveyoung.workers.dev",
   BACKUP_ORIGIN: "https://sbraveyoung.github.io",
   OPENSTAGE_PRIMARY_ORIGIN: "",
   GITHUB_SUBSITE_PREFIXES: "/openstage",
@@ -87,6 +87,7 @@ async function fetchWithTimeout(fetchImpl, req, timeoutMs) {
 async function proxyWithFailover({
   request,
   primaryOrigin,
+  primaryService,
   backupOrigin,
   primaryLabel,
   backupLabel,
@@ -94,10 +95,21 @@ async function proxyWithFailover({
   cfg,
   fetchImpl,
 }) {
-  if (primaryOrigin) {
+  const hasService = Boolean(
+    primaryService && typeof primaryService.fetch === "function"
+  );
+  if (hasService || primaryOrigin) {
     try {
-      const primaryReq = buildProxyRequest(request, primaryOrigin);
-      const primaryResp = await fetchWithTimeout(fetchImpl, primaryReq, timeoutMs);
+      const targetOrigin = primaryOrigin || cfg.PUBLIC_ORIGIN;
+      const primaryReq = buildProxyRequest(request, targetOrigin);
+      const primaryFetch = hasService
+        ? (req, init) => primaryService.fetch(req, init)
+        : fetchImpl;
+      const primaryResp = await fetchWithTimeout(
+        primaryFetch,
+        primaryReq,
+        timeoutMs
+      );
       if (primaryResp.status < 500) {
         return rewriteResponse(primaryResp, primaryLabel, cfg);
       }
@@ -136,15 +148,16 @@ export async function handleRequest(request, env = {}, fetchImpl = fetch) {
     });
   }
 
-  // 2. /openstage/* supports independent Cloudflare Pages primary + GitHub Pages failover
+  // 2. /openstage/* supports independent Cloudflare primary (Service Binding or URL) + GitHub Pages failover
   if (
     incomingUrl.pathname === "/openstage" ||
     incomingUrl.pathname.startsWith("/openstage/")
   ) {
-    if (openstagePrimary) {
+    if (openstagePrimary || env.OPENSTAGE_PRIMARY) {
       return proxyWithFailover({
         request,
         primaryOrigin: openstagePrimary,
+        primaryService: env.OPENSTAGE_PRIMARY,
         backupOrigin,
         primaryLabel: "cloudflare-pages-openstage",
         backupLabel: "github-pages-openstage-failover",
@@ -165,10 +178,11 @@ export async function handleRequest(request, env = {}, fetchImpl = fetch) {
     return rewriteResponse(subsiteResp, "github-pages-subsite", cfg);
   }
 
-  // 4. Main blog: Primary Cloudflare Pages -> automatic failover to GitHub Pages
+  // 4. Main blog: Primary Cloudflare Worker (Service Binding) / Pages -> automatic failover to GitHub Pages
   return proxyWithFailover({
     request,
     primaryOrigin,
+    primaryService: env.PRIMARY_BLOG,
     backupOrigin,
     primaryLabel: "cloudflare-pages",
     backupLabel: "github-pages-failover",

@@ -162,3 +162,75 @@ test("rewrites origin Location redirect header back to https://sbrave.cn", async
   assert.equal(res.status, 301);
   assert.equal(res.headers.get("location"), "https://sbrave.cn/post/f36e7355/");
 });
+
+test("routes healthy primary requests through env.PRIMARY_BLOG Service Binding without global fetch", async () => {
+  const serviceSeen = [];
+  const envWithBinding = {
+    ...ENV,
+    PRIMARY_ORIGIN: "https://sbraveyoung-blog.sbraveyoung.workers.dev",
+    PRIMARY_BLOG: {
+      async fetch(req) {
+        serviceSeen.push(req.url);
+        return new Response("hello service binding", { status: 200 });
+      },
+    },
+  };
+  const res = await handleRequest(
+    new Request("https://sbrave.cn/post/f36e7355/"),
+    envWithBinding,
+    async () => {
+      throw new Error("global fetch should not be called when Service Binding succeeds");
+    }
+  );
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("X-Blog-Origin"), "cloudflare-pages");
+  assert.equal(await res.text(), "hello service binding");
+  assert.deepEqual(serviceSeen, [
+    "https://sbraveyoung-blog.sbraveyoung.workers.dev/post/f36e7355/",
+  ]);
+});
+
+test("fails over to GitHub Pages when env.PRIMARY_BLOG Service Binding returns 502 or throws", async () => {
+  const backupSeen = [];
+  const fakeBackupFetch = async req => {
+    backupSeen.push(req.url);
+    return new Response("backup via github pages", { status: 200 });
+  };
+
+  const res502 = await handleRequest(
+    new Request("https://sbrave.cn/about/"),
+    {
+      ...ENV,
+      PRIMARY_ORIGIN: "https://sbraveyoung-blog.sbraveyoung.workers.dev",
+      PRIMARY_BLOG: {
+        async fetch() {
+          return new Response("Bad Gateway", { status: 502 });
+        },
+      },
+    },
+    fakeBackupFetch
+  );
+  assert.equal(res502.status, 200);
+  assert.equal(res502.headers.get("X-Blog-Origin"), "github-pages-failover");
+  assert.equal(await res502.text(), "backup via github pages");
+
+  const resThrow = await handleRequest(
+    new Request("https://sbrave.cn/posts/"),
+    {
+      ...ENV,
+      PRIMARY_ORIGIN: "https://sbraveyoung-blog.sbraveyoung.workers.dev",
+      PRIMARY_BLOG: {
+        async fetch() {
+          throw new Error("Worker internal failure");
+        },
+      },
+    },
+    fakeBackupFetch
+  );
+  assert.equal(resThrow.status, 200);
+  assert.equal(resThrow.headers.get("X-Blog-Origin"), "github-pages-failover");
+  assert.deepEqual(backupSeen, [
+    "https://sbraveyoung.github.io/about/",
+    "https://sbraveyoung.github.io/posts/",
+  ]);
+});

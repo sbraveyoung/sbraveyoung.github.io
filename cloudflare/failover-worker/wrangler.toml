@@ -2,9 +2,14 @@ name = "sbrave-blog-failover"
 main = "src/index.mjs"
 compatibility_date = "2026-01-01"
 
+routes = [
+  { pattern = "sbrave.cn/*", zone_name = "sbrave.cn" },
+  { pattern = "www.sbrave.cn/*", zone_name = "sbrave.cn" },
+]
+
 [vars]
 PUBLIC_ORIGIN = "https://sbrave.cn"
-PRIMARY_ORIGIN = "https://sbraveyoung-blog.pages.dev"
+PRIMARY_ORIGIN = "https://sbraveyoung-blog.sbraveyoung.workers.dev"
 BACKUP_ORIGIN = "https://sbraveyoung.github.io"
 # Optional: set to "https://sbraveyoung-openstage.pages.dev" after connecting
 # sbraveyoung/openstage to Cloudflare Pages to give /openstage/* independent
@@ -13,7 +18,14 @@ OPENSTAGE_PRIMARY_ORIGIN = ""
 GITHUB_SUBSITE_PREFIXES = "/openstage"
 PRIMARY_TIMEOUT_MS = "4000"
 
-routes = [
-  { pattern = "sbrave.cn/*", zone_name = "sbrave.cn" },
-  { pattern = "www.sbrave.cn/*", zone_name = "sbrave.cn" }
-]
+# Service Binding: direct in-memory edge RPC to `sbraveyoung-blog` Worker,
+# avoiding Cloudflare Error 1042 on same-account *.workers.dev fetches.
+[[services]]
+binding = "PRIMARY_BLOG"
+service = "sbraveyoung-blog"
+
+# Optional: if `sbraveyoung-openstage` is also deployed via Workers Builds,
+# uncomment below so /openstage/* uses a Service Binding too.
+# [[services]]
+# binding = "OPENSTAGE_PRIMARY"
+# service = "sbraveyoung-openstage"
