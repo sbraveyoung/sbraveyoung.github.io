@@ -5,7 +5,7 @@ import { postFilter } from "./postFilter";
  * Returns visible posts sorted by:
  * 1. `pin: true` first
  * 2. `create_time` descending (newest first)
- * 3. `order` ascending (tie-breaker for series posts sharing the same timestamp)
+ * 3. `id` ascending (stable tie-breaker)
  */
 export function getSortedPosts(posts: CollectionEntry<"posts">[]) {
   return posts.filter(postFilter).sort((a, b) => {
@@ -17,11 +17,6 @@ export function getSortedPosts(posts: CollectionEntry<"posts">[]) {
       Math.floor(a.data.create_time.getTime() / 1000);
     if (timeDiff !== 0) return timeDiff;
 
-    const aOrder = a.data.order;
-    const bOrder = b.data.order;
-    if (typeof aOrder === "number" && typeof bOrder === "number") {
-      return aOrder - bOrder;
-    }
-    return 0;
+    return a.id.localeCompare(b.id);
   });
 }

@@ -51,17 +51,12 @@ export function normalizeLegacyUrl(url: string): string {
 }
 
 /**
- * Resolves a post's series/group name:
- * 1. Explicit front-matter `group` if non-empty
- * 2. First subfolder under `src/content/post/<group>/...` (matching Obsidian vault layout)
+ * Resolves a post's series/group name from its first subfolder under
+ * `src/content/post/<group>/...` (matching Obsidian vault layout).
  */
 export function getPostGroup(
-  post: Pick<CollectionEntry<"posts">, "filePath"> & {
-    data: { group?: string | null };
-  }
+  post: Pick<CollectionEntry<"posts">, "filePath">
 ): string {
-  const explicit = post.data.group?.trim();
-  if (explicit) return explicit;
   if (!post.filePath) return "";
 
   const normalized = post.filePath.replace(/\\/g, "/");
@@ -85,8 +80,7 @@ function extractLeadingNumber(post: CollectionEntry<"posts">): number | null {
 
 /**
  * Returns visible posts belonging to the same series (`group`),
- * sorted by numeric `order` ascending (when present), then leading chapter number,
- * then `create_time` ascending.
+ * sorted by leading chapter number ascending, then `create_time` ascending.
  */
 export function getSeriesPosts(
   posts: CollectionEntry<"posts">[],
@@ -97,13 +91,6 @@ export function getSeriesPosts(
   return posts
     .filter(post => postFilter(post) && getPostGroup(post) === target)
     .sort((a, b) => {
-      const aHasOrder = typeof a.data.order === "number";
-      const bHasOrder = typeof b.data.order === "number";
-      if (aHasOrder && bHasOrder && a.data.order !== b.data.order) {
-        return a.data.order! - b.data.order!;
-      }
-      if (aHasOrder !== bHasOrder) return aHasOrder ? -1 : 1;
-
       const aNum = extractLeadingNumber(a);
       const bNum = extractLeadingNumber(b);
       if (aNum !== null && bNum !== null && aNum !== bNum) {

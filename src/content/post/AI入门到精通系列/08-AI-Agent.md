@@ -1,22 +1,14 @@
 ---
 title: AI 入门到精通 08 · AI Agent
-author: sbraveyoung
-id: 9f71a8f6
 url: /post/31477598/9f71a8f6
 create_time: "2026-04-26 10:08:00"
 updated_time: "2026-06-08 23:20:49"
 description: "厘清 Workflow 与 Agent 的边界，详解工具调用、记忆系统、任务规划与多 Agent 协作的工程实践。"
-category: ""
 tags:
   - AI
   - Agent
-draft: false
 publish: true
-hidden: false
-private: false
-pin: false
 ai: assisted
-cover: ""
 ---
 
 > 2024-2026 的最大叙事：从「LLM 回答问题」到「LLM 自主完成任务」。

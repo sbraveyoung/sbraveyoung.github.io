@@ -1,21 +1,12 @@
 ---
 title: about
-author: sbraveyoung
-id: about
 url: /about
 create_time: "2018-06-03 23:07:05"
 updated_time: "2026-12-09 15:30:00"
 description: "sbraveyoung 的个人简介：十年音视频与后端工程实践、开源框架 BMF 经历、原生 Swift 独立工具与 AI 工程近况。"
-category: ""
 tags:
   - about
-draft: false
 publish: true
-hidden: false
-private: false
-pin: false
-ai: false
-cover: ""
 timeline:
   - period: "2026"
     tag: "独立开发 · AI"

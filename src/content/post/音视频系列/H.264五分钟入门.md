@@ -1,23 +1,15 @@
 ---
 title: H.264五分钟入门
-author: sbraveyoung
-id: f4cdc5ec
 url: /post/ea5ffd86/f4cdc5ec
-create_time: "2020-09-14 20:37:25"
-updated_time: "2026-06-08 23:20:49"
-description: "从色彩空间、YUV 采样、帧内帧间预测、DCT 变换量化到 NALU 封装，通俗讲清 H.264 视频压缩编码核心原理。"
-category: ""
+create_time: 2020-09-14 20:37:25
+updated_time: 2026-06-08 23:20:49
+description: 从色彩空间、YUV 采样、帧内帧间预测、DCT 变换量化到 NALU 封装，通俗讲清 H.264 视频压缩编码核心原理。
 tags:
   - 音视频
   - H.264
   - 视频编码
-draft: false
 publish: true
-hidden: false
-private: false
-pin: false
-ai: false
-cover: ""
+pin: true
 ---
 
 

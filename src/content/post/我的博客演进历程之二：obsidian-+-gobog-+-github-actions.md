@@ -1,21 +1,15 @@
 ---
 title: 我的博客演进历程（二）：Obsidian + gobog + GitHub Actions
-author: sbraveyoung
-id: blog-evolve-2
 url: /post/blog-evolve-2
 create_time: "2026-05-10 21:00:00"
 updated_time: "2026-05-10 21:00:00"
 description: "详解个人博客架构重构实践：如何用 Obsidian 写作、自研 Gobog 渲染并借 GitHub Actions 实现自动化发布。"
-category: ""
 tags:
   - 博客
   - Obsidian
   - Gobog
   - github-actions
-draft: false
 publish: true
-hidden: false
-private: false
 pin: true
 ai: true
 cover: "/image/cover-blog-evolution.png"

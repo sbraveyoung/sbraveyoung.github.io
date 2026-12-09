@@ -22,22 +22,19 @@ const { Content } = await render(about);
 const {
   title,
   description,
-  ogImage,
-  canonicalURL,
   create_time,
   updated_time,
-  author,
   ai,
   cover,
   timeline,
 } = about.data;
+const author = config.site.author;
 ---
 
 <Layout
   title={`${title} | ${config.site.title}`}
   description={description || config.site.description}
-  ogImage={cover || ogImage}
-  canonicalURL={canonicalURL}
+  ogImage={cover || undefined}
 >
   <Header />
 

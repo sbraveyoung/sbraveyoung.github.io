@@ -1,23 +1,14 @@
 ---
 title: 你应该使用markdown写作吗？
-author: sbraveyoung
-id: 830d36b0
 url: /post/830d36b0
 create_time: "2017-03-10 02:16:20"
 updated_time: "2026-06-08 23:20:49"
 description: "对比 Word 与 Markdown 的排版效率，分享程序员为何更适合用纯文本 Markdown 专注内容创作。"
-category: ""
 tags:
   - Markdown
   - 写作
   - 工具
-draft: false
 publish: true
-hidden: false
-private: false
-pin: false
-ai: false
-cover: ""
 ---
 
 众所周知，我是一名程序员。而程序员向来都是追求效率，追求极致的。经常难以忍受慢腾腾做某些事情，就比如写作。

@@ -1,23 +1,14 @@
 ---
 title: 低延迟 hls 调研
-author: sbraveyoung
-id: 8c61a296
 url: /post/ea5ffd86/8c61a296
 create_time: "2020-07-24 18:46:29"
 updated_time: "2026-06-08 23:20:49"
 description: "调研如何在兼容原有 HLS 生态与 CDN 分发的前提下，将 HLS 直播延迟压缩至 1~2 秒的技术方案。"
-category: ""
 tags:
   - 音视频
   - 直播
   - HLS
-draft: false
 publish: true
-hidden: false
-private: false
-pin: false
-ai: false
-cover: ""
 ---
 
 

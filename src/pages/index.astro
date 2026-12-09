@@ -25,12 +25,8 @@ const posts = await getCollection("posts");
 const sortedPosts = getSortedPosts(posts);
 const allSeries = getAllSeries(posts);
 const featuredSeries = allSeries.slice(0, 6);
-const pinnedPosts = sortedPosts.filter(
-  ({ data }) => data.pin || data.featured
-);
-const recentPosts = sortedPosts.filter(
-  ({ data }) => !data.pin && !data.featured
-);
+const pinnedPosts = sortedPosts.filter(({ data }) => data.pin);
+const recentPosts = sortedPosts.filter(({ data }) => !data.pin);
 const homepageRecentPosts = selectHomepagePosts(
   recentPosts,
   post => getPostGroup(post),

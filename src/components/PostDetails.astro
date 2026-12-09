@@ -40,51 +40,32 @@ const locale = Astro.currentLocale ?? config.site.lang;
 
 const {
   title,
-  author,
-  id: gobogId,
   description,
-  ogImage: initOgImage,
-  canonicalURL,
   create_time,
   updated_time,
-  timezone,
   category,
   tags,
   pin,
   ai,
   cover,
-  order,
-  hideEditPost,
-  hideToc,
 } = post.data;
 
+const author = config.site.author;
 const group = getPostGroup(post);
 const seriesHref = group ? getSeriesUrl(group) : "";
 const reading = estimateReadingTime(post.body);
 
 const { Content, headings } = await render(post);
-const tocHeadings = config.features.toc && !hideToc ? headings : [];
+const tocHeadings = config.features.toc ? headings : [];
 
-let ogImageUrl: string | undefined;
-if (cover) {
-  ogImageUrl = cover;
-} else if (typeof initOgImage === "string") {
-  ogImageUrl = initOgImage;
-} else if (initOgImage?.src) {
-  ogImageUrl = initOgImage.src;
-}
+const ogImageUrl = cover || undefined;
 
 const ogImage = ogImageUrl
   ? new URL(ogImageUrl, Astro.site ?? Astro.url).href
   : undefined;
 
 const currentSeriesIndex = seriesPosts.findIndex(p => p.id === post.id);
-const seriesLabel =
-  group && typeof order === "number"
-    ? `${group} · #${order}`
-    : typeof order === "number"
-      ? `序号 #${order}`
-      : group || "";
+const seriesLabel = group || "";
 ---
 
 <PostLayout
@@ -92,7 +73,6 @@ const seriesLabel =
   description={description || `${title} - ${config.site.title}`}
   author={author}
   ogImage={ogImage}
-  canonicalURL={canonicalURL}
   pubDatetime={create_time}
   modDatetime={updated_time}
 >
@@ -102,7 +82,7 @@ const seriesLabel =
 
   <main
     id="main-content"
-    data-post-id={gobogId || post.id}
+    data-post-id={post.id}
     class:list={["app-layout", { "mt-8": !config.features.showBackButton }]}
     data-pagefind-body
   >
@@ -126,7 +106,6 @@ const seriesLabel =
       <Datetime
         pubDatetime={create_time}
         modDatetime={updated_time}
-        {timezone}
         size="lg"
         showUpdated={true}
       />
@@ -163,7 +142,7 @@ const seriesLabel =
           ))
       }
       <AiBadge ai={ai} size="md" />
-      <EditPost {hideEditPost} {post} class="max-sm:hidden" />
+      <EditPost {post} class="max-sm:hidden" />
     </div>
 
     {
@@ -200,8 +179,7 @@ const seriesLabel =
                   group
                 )}
                 <span class="text-muted-foreground ms-1.5 font-normal tabular-nums">
-                  （第 {currentSeriesIndex + 1} / {seriesPosts.length} 篇
-                  {typeof order === "number" ? ` · 序号 #${order}` : ""}）
+                  （第 {currentSeriesIndex + 1} / {seriesPosts.length} 篇）
                 </span>
               </span>
               <span class="text-accent text-xs">展开 / 收起</span>
@@ -218,9 +196,7 @@ const seriesLabel =
                 return (
                   <li class="flex items-baseline gap-2">
                     <span class="text-muted-foreground w-8 shrink-0 font-mono text-xs">
-                      {typeof item.data.order === "number"
-                        ? `#${item.data.order}`
-                        : `${idx + 1}.`}
+                      {idx + 1}.
                     </span>
                     {isCurrent ? (
                       <span class="text-accent font-semibold">
@@ -270,7 +246,7 @@ const seriesLabel =
             ))
           }
         </ul>
-        <EditPost class="flex-none sm:hidden" {hideEditPost} {post} />
+        <EditPost class="flex-none sm:hidden" {post} />
       </div>
 
       <ShareLinks />

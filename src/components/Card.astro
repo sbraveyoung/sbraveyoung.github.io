@@ -19,25 +19,18 @@ const {
   description,
   create_time,
   updated_time,
-  timezone,
   url,
   category,
   pin,
   ai,
   cover,
-  order,
 } = data;
 
-const group = getPostGroup({ data, filePath });
+const group = getPostGroup({ filePath });
 const postHref = getPostUrl(id, filePath, Astro.currentLocale, url);
 const seriesHref = group ? getSeriesUrl(group) : "";
 const reading = estimateReadingTime(body);
-const seriesLabel =
-  group && typeof order === "number"
-    ? `${group} · #${order}`
-    : typeof order === "number"
-      ? `#${order}`
-      : group || "";
+const seriesLabel = group || "";
 ---
 
 <li
@@ -73,7 +66,6 @@ const seriesLabel =
         <Datetime
           pubDatetime={create_time}
           modDatetime={updated_time}
-          timezone={timezone}
         />
         <span aria-hidden="true" class="opacity-45">·</span>
         <span class="tabular-nums">约 {reading.minutes} 分钟阅读</span>

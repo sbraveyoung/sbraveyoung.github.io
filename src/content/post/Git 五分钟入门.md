@@ -1,24 +1,15 @@
 ---
 title: Git 五分钟入门
-author: sbraveyoung
-id: f36e7355
 url: /post/f36e7355
 create_time: "2021-02-16 16:01:45"
-updated_time: "2026-06-08 23:20:49"
+updated_time: "2026-12-09 17:43:50"
 description: "五分钟速览 Git 版本控制的核心原理、对象存储模型、数据完整性保障与日常高频命令。"
-category: ""
 tags:
   - Git
   - 工具
-draft: false
 publish: true
-hidden: false
-private: false
-pin: false
-ai: false
-cover: ""
 ---
-
+<!-- AI 时代，面向非程序员的一篇 git 指南!-->
 作为一名技术人员，git 是我们每天都会接触到的。但你真的了解它吗？你知道 git 是如何存储我们的代码数据，又是如何保障数据安全的吗？接下来带你用五分钟的时间了解 git 的方方面面。Let's go!
 
 ## 一、什么是 git？

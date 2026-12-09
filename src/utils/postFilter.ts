@@ -44,18 +44,13 @@ export function isHiddenByFolderPolicy(filePath: string | undefined): boolean {
 }
 
 /**
- * Gobog visibility filter:
- * Excludes any article where draft === true, publish === false,
- * hidden === true, private === true, or an ancestor `_folder.md` has hidden: true.
+ * Visibility filter:
+ * Excludes any article where publish === false
+ * or an ancestor `_folder.md` has hidden: true.
  */
 export function postFilter(post: CollectionEntry<"posts">): boolean {
   const { data, filePath } = post;
-  if (
-    data.draft === true ||
-    data.publish === false ||
-    data.hidden === true ||
-    data.private === true
-  ) {
+  if (data.publish === false) {
     return false;
   }
   return !isHiddenByFolderPolicy(filePath);

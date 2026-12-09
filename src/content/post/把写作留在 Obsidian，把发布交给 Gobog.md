@@ -1,7 +1,5 @@
 ---
 title: 把写作留在 Obsidian，把发布交给 Gobog
-author: sbraveyoung
-id: gobog-writing-workflow
 url: /post/obsidian-to-gobog
 create_time: 2026-10-12 21:20:12
 updated_time: 2026-10-12 21:20:12
@@ -12,13 +10,8 @@ tags:
   - Gobog
   - 博客
   - 写作
-draft: false
 publish: true
-hidden: false
-private: false
-pin: false
 ai: generated
-cover: ""
 ---
 
 一篇文章往往从一条笔记开始：调试时记下的命令、读书时留下的问题，或者终于弄明白一个概念后的几段解释。写作已经发生在 Obsidian 里，发表时却还要切换编辑器、重新上传图片、调整排版。积累越多，这些重复动作就越容易让文章停在草稿里。

@@ -36,9 +36,7 @@ const monthFormatter = new Intl.DateTimeFormat(locale, { month: "long" });
 // Group by the calendar day the post's byline shows (see Datetime.astro),
 // not by the build machine's local zone.
 const publishDate = (post: CollectionEntry<"posts">) =>
-  dayjs(post.data.create_time).tz(
-    resolveTimezone(post.data.timezone ?? config.site.timezone)
-  );
+  dayjs(post.data.create_time).tz(resolveTimezone(config.site.timezone));
 ---
 
 <Layout title={`${t.pages.archivesTitle} | ${config.site.title}`}>

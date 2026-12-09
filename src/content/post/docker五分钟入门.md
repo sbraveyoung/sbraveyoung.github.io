@@ -1,22 +1,13 @@
 ---
 title: docker五分钟入门
-author: sbraveyoung
-id: d73c309a
 url: /post/d73c309a
 create_time: "2017-10-28 21:07:00"
 updated_time: "2026-06-08 23:20:49"
 description: "从传统部署与依赖冲突痛点出发，五分钟梳理 Docker 容器核心概念、架构与高频使用操作。"
-category: ""
 tags:
   - Docker
   - 容器
-draft: false
 publish: true
-hidden: false
-private: false
-pin: false
-ai: false
-cover: ""
 ---
 
 docker 作为 golang 社区的杀手级应用，已经拥有越来越多的关注度。截至此文写作时，其在 GitHub 上已经拥有 4 万多个 star。尤其在当前各种大规模分布式服务器的环境下，传统的环境部署方式和各种库依赖，已经和当下 devops 快速开发快速上线的理念产生了很大的矛盾。所以不管是开发、运维和测试人员，都应该尝试去使用 docker 来维护 pre、online 和 test 环境。

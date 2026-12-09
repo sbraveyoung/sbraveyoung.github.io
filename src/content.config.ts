@@ -1,7 +1,6 @@
 import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 import { glob } from "astro/loaders";
-import config from "@/config";
 
 export const BLOG_PATH = "src/content/post";
 
@@ -12,7 +11,7 @@ function parseGobogDate(val: unknown): Date | undefined {
   if (typeof val === "string") {
     const trimmed = val.trim();
     if (!trimmed) return undefined;
-    // Interpret naive gobog timestamps ("YYYY-MM-DD HH:mm:ss") in Asia/Shanghai (+08:00)
+    // Interpret naive timestamps ("YYYY-MM-DD HH:mm:ss") in Asia/Shanghai (+08:00)
     const normalized = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(:\d{2})?$/.test(trimmed)
       ? `${trimmed.replace(" ", "T")}+08:00`
       : trimmed;
@@ -53,18 +52,8 @@ const flexibleTagsSchema = z.preprocess(val => {
   return [];
 }, z.array(z.string()));
 
-const gobogBaseFields = {
+const baseFields = {
   title: z.string(),
-  author: z
-    .string()
-    .nullable()
-    .optional()
-    .transform(v => v?.trim() || config.site.author),
-  id: z
-    .union([z.string(), z.number()])
-    .nullable()
-    .optional()
-    .transform(v => (v == null ? "" : String(v))),
   url: z
     .string()
     .nullable()
@@ -83,10 +72,7 @@ const gobogBaseFields = {
     .optional()
     .transform(v => v?.trim() ?? ""),
   tags: flexibleTagsSchema,
-  draft: z.boolean().optional().default(false),
   publish: z.boolean().optional().default(true),
-  hidden: z.boolean().optional().default(false),
-  private: z.boolean().optional().default(false),
   pin: z.boolean().optional().default(false),
   ai: z
     .union([z.boolean(), z.string(), z.null()])
@@ -97,39 +83,23 @@ const gobogBaseFields = {
     .nullable()
     .optional()
     .transform(v => v?.trim() ?? ""),
-  order: z.number().nullable().optional().default(null),
-  group: z
-    .string()
-    .nullable()
-    .optional()
-    .transform(v => v?.trim() ?? ""),
 };
 
 const posts = defineCollection({
   loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: `./${BLOG_PATH}` }),
-  schema: ({ image }) =>
-    z.preprocess(
-      raw => {
-        if (!raw || typeof raw !== "object") return raw;
-        const obj = { ...(raw as Record<string, unknown>) };
-        if (obj.create_time == null && (obj.date != null || obj.pubDatetime != null)) {
-          obj.create_time = obj.date ?? obj.pubDatetime;
-        }
-        return obj;
-      },
-      z.object({
-        ...gobogBaseFields,
-        featured: z.boolean().optional(),
-        ogImage: image().or(z.string()).optional(),
-        canonicalURL: z.string().optional(),
-        hideEditPost: z.boolean().optional(),
-        hideToc: z.boolean().optional(),
-        timezone: z
-          .string()
-          .optional()
-          .transform(tz => tz || undefined),
-      })
-    ),
+  schema: z.preprocess(
+    raw => {
+      if (!raw || typeof raw !== "object") return raw;
+      const obj = { ...(raw as Record<string, unknown>) };
+      if (obj.create_time == null && (obj.date != null || obj.pubDatetime != null)) {
+        obj.create_time = obj.date ?? obj.pubDatetime;
+      }
+      return obj;
+    },
+    z.object({
+      ...baseFields,
+    })
+  ),
 });
 
 const timelineItemSchema = z.object({
@@ -142,10 +112,8 @@ const timelineItemSchema = z.object({
 const pages = defineCollection({
   loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: "./src/content/pages" }),
   schema: z.object({
-    ...gobogBaseFields,
+    ...baseFields,
     create_time: optionalDateSchema,
-    ogImage: z.string().optional(),
-    canonicalURL: z.string().optional(),
     timeline: z.array(timelineItemSchema).optional().default([]),
   }),
 });

@@ -75,10 +75,7 @@ const firstPostHref = firstPost
         series.posts.map((post, idx) => {
           const href = getPostUrl(post.id, post.filePath, locale, post.data.url);
           const reading = estimateReadingTime(post.body);
-          const numLabel =
-            typeof post.data.order === "number"
-              ? `#${post.data.order}`
-              : String(idx + 1).padStart(2, "0");
+          const numLabel = String(idx + 1).padStart(2, "0");
           return (
             <li class="group hover:bg-surface-subtle/60 px-5 py-4 transition-colors">
               <div class="flex items-start gap-4">
@@ -96,7 +93,6 @@ const firstPostHref = firstPost
                     <Datetime
                       pubDatetime={post.data.create_time}
                       modDatetime={post.data.updated_time}
-                      timezone={post.data.timezone}
                     />
                     <span aria-hidden="true" class="opacity-45">·</span>
                     <span class="tabular-nums">约 {reading.minutes} 分钟</span>

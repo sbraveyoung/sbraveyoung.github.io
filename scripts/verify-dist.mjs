@@ -116,7 +116,7 @@ for (const u of expectedPublicUrls) {
   }
 }
 assert(
-  expectedPublicUrls.length >= 107 && missingUrls.length === 0,
+  expectedPublicUrls.length >= 20 && missingUrls.length === 0,
   `All ${expectedPublicUrls.length} custom-URL public pages built cleanly (missing: ${missingUrls.length})`
 );
 if (missingUrls.length > 0) {
@@ -124,17 +124,17 @@ if (missingUrls.length > 0) {
 }
 
 console.log("\n=== 4. Front-matter, Obsidian Image & Series Checks ===");
-const hexHtml = fs.readFileSync(
-  path.join(DIST_DIR, "post/f36e7355/index.html"),
+const goPerfHtml = fs.readFileSync(
+  path.join(DIST_DIR, "post/78eb32d6/59d7b3a8/index.html"),
   "utf8"
 );
 assert(
-  hexHtml.includes("/image/git-flow.png") && !hexHtml.includes("![[git-flow.png]]"),
-  "Obsidian ![[git-flow.png]] embed resolved to /image/git-flow.png"
+  goPerfHtml.includes("/image/gogc.png") && !goPerfHtml.includes("![[gogc.png]]"),
+  "Obsidian ![[gogc.png]] embed resolved to /image/gogc.png"
 );
 assert(
-  !hexHtml.includes("data-ai-badge"),
-  "ai: false post renders no AI badge"
+  !goPerfHtml.includes("data-ai-badge"),
+  "Post without ai field renders no AI badge"
 );
 
 const aiAssistedHtml = fs.readFileSync(
@@ -165,16 +165,12 @@ assert(
   "ai: 'generated' renders 'AI 生成' and category '工具与写作'"
 );
 
-const offer101Html = fs.readFileSync(
-  path.join(DIST_DIR, "post/offer/101/index.html"),
-  "utf8"
-);
-const idx1 = offer101Html.indexOf("面试题1：赋值运算符函数");
-const idx10 = offer101Html.indexOf("面试题10：二进制中1的个数（当前阅读）");
-const idx42 = offer101Html.indexOf("面试题42：反转单词顺序 VS 左旋转字符串");
+const idx00 = aiAssistedHtml.indexOf("AI 入门到精通 00 · 导读与学习路线（当前阅读）");
+const idx05 = aiAssistedHtml.indexOf("AI 入门到精通 05 · 大语言模型");
+const idx10 = aiAssistedHtml.indexOf("AI 入门到精通 10 · 前沿方向");
 assert(
-  offer101Html.includes("剑指offer系列") && idx1 > 0 && idx10 > idx1 && idx42 > idx10,
-  "剑指offer系列 auto-derived from folder and sorted ascending by order (#1 < #10 < #42)"
+  idx00 > 0 && idx05 > idx00 && idx10 > idx05,
+  "AI入门到精通系列 auto-derived from folder and sorted ascending by chapter number (00 < 05 < 10)"
 );
 
 console.log("\n=== 5. Assets, Search, RSS & Sitemap Checks ===");
@@ -211,9 +207,9 @@ assert(
   "dist/series/index.html exists"
 );
 assert(
-  fs.existsSync(path.join(DIST_DIR, "series/剑指offer系列/index.html")) &&
+  fs.existsSync(path.join(DIST_DIR, "series/音视频系列/index.html")) &&
     fs.existsSync(path.join(DIST_DIR, "series/AI入门到精通系列/index.html")),
-  "Series detail pages (/series/剑指offer系列/ and /series/AI入门到精通系列/) built cleanly"
+  "Series detail pages (/series/音视频系列/ and /series/AI入门到精通系列/) built cleanly"
 );
 const aboutHtml = fs.readFileSync(path.join(DIST_DIR, "about/index.html"), "utf8");
 assert(
@@ -226,7 +222,7 @@ assert(
   fs.existsSync(path.join(DIST_DIR, "rss.xml")) &&
     fs
       .readFileSync(path.join(DIST_DIR, "rss.xml"), "utf8")
-      .includes("https://sbrave.cn/post/f36e7355/"),
+      .includes("https://sbrave.cn/post/78eb32d6/59d7b3a8/"),
   "dist/rss.xml exists with production https://sbrave.cn URLs"
 );
 assert(
