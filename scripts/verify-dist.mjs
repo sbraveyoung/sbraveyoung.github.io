@@ -207,6 +207,15 @@ assert(
   "dist/tags/index.html exists"
 );
 assert(
+  fs.existsSync(path.join(DIST_DIR, "series/index.html")),
+  "dist/series/index.html exists"
+);
+assert(
+  fs.existsSync(path.join(DIST_DIR, "series/剑指offer系列/index.html")) &&
+    fs.existsSync(path.join(DIST_DIR, "series/AI入门到精通系列/index.html")),
+  "Series detail pages (/series/剑指offer系列/ and /series/AI入门到精通系列/) built cleanly"
+);
+assert(
   fs.existsSync(path.join(DIST_DIR, "rss.xml")) &&
     fs
       .readFileSync(path.join(DIST_DIR, "rss.xml"), "utf8")

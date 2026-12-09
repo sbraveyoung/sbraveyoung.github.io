@@ -1,0 +1,119 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Datetime from "@/components/Datetime.astro";
+import AiBadge from "@/components/AiBadge.astro";
+import { getAllSeries, type SeriesSummary } from "@/utils/series";
+import { getPostUrl } from "@/utils/getPostPaths";
+import { estimateReadingTime } from "@/utils/readingTime";
+import config from "@/config";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("posts");
+  const allSeries = getAllSeries(posts);
+
+  return allSeries.map(series => ({
+    params: { series: series.name },
+    props: { series },
+  }));
+}
+
+type Props = {
+  series: SeriesSummary;
+};
+
+const { series } = Astro.props;
+const locale = Astro.currentLocale ?? config.site.lang;
+const firstPost = series.posts[0];
+const firstPostHref = firstPost
+  ? getPostUrl(firstPost.id, firstPost.filePath, locale, firstPost.data.url)
+  : "";
+---
+
+<Layout
+  title={`${series.name} | ${config.site.title}`}
+  description={series.description}
+>
+  <Header />
+  <Breadcrumb />
+  <Main pageTitle={series.name} pageDesc={series.description}>
+    <div
+      class="bg-surface border-border mb-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border px-5 py-4"
+    >
+      <div class="text-muted-foreground flex flex-wrap items-center gap-3 text-sm tabular-nums">
+        <span class="bg-accent-soft text-accent rounded-full px-3 py-0.5 font-medium">
+          共 {series.count} 篇
+        </span>
+        <span>
+          时间跨度：
+          {
+            series.earliestYear === series.latestYear
+              ? `${series.latestYear} 年`
+              : `${series.earliestYear}–${series.latestYear}`
+          }
+        </span>
+      </div>
+      {
+        firstPostHref && (
+          <a
+            href={firstPostHref}
+            class="bg-accent text-accent-foreground hover:opacity-90 inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-medium transition-opacity"
+          >
+            <span>从第一篇开始读</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        )
+      }
+    </div>
+
+    <ol class="divide-border/80 bg-surface border-border divide-y rounded-xl border">
+      {
+        series.posts.map((post, idx) => {
+          const href = getPostUrl(post.id, post.filePath, locale, post.data.url);
+          const reading = estimateReadingTime(post.body);
+          const numLabel =
+            typeof post.data.order === "number"
+              ? `#${post.data.order}`
+              : String(idx + 1).padStart(2, "0");
+          return (
+            <li class="group hover:bg-surface-subtle/60 px-5 py-4 transition-colors">
+              <div class="flex items-start gap-4">
+                <span class="text-muted-foreground mt-0.5 w-10 shrink-0 font-mono text-sm font-medium tabular-nums">
+                  {numLabel}
+                </span>
+                <div class="min-w-0 flex-1">
+                  <a
+                    href={href}
+                    class="text-foreground group-hover:text-accent text-base font-semibold tracking-tight transition-colors sm:text-lg"
+                  >
+                    {post.data.title}
+                  </a>
+                  <div class="text-muted-foreground mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm">
+                    <Datetime
+                      pubDatetime={post.data.create_time}
+                      modDatetime={post.data.updated_time}
+                      timezone={post.data.timezone}
+                    />
+                    <span aria-hidden="true" class="opacity-45">·</span>
+                    <span class="tabular-nums">约 {reading.minutes} 分钟</span>
+                    <AiBadge ai={post.data.ai} size="sm" />
+                  </div>
+                  {post.data.description && (
+                    <p class="text-muted-foreground mt-1.5 line-clamp-2 text-sm leading-relaxed">
+                      {post.data.description}
+                    </p>
+                  )}
+                </div>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </Main>
+  <Footer />
+</Layout>

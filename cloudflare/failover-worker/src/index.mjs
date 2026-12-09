@@ -2,7 +2,8 @@ const DEFAULT_CONFIG = {
   PUBLIC_ORIGIN: "https://sbrave.cn",
   PRIMARY_ORIGIN: "https://sbraveyoung-blog.pages.dev",
   BACKUP_ORIGIN: "https://sbraveyoung.github.io",
-  GITHUB_SUBSITE_PREFIXES: "/openstage,/uptime",
+  OPENSTAGE_PRIMARY_ORIGIN: "",
+  GITHUB_SUBSITE_PREFIXES: "/openstage",
   PRIMARY_TIMEOUT_MS: "4000",
 };
 
@@ -52,12 +53,17 @@ function rewriteResponse(resp, originLabel, envConfig) {
   const location = headers.get("location");
   if (location) {
     const publicOrigin = stripTrailingSlash(envConfig.PUBLIC_ORIGIN);
-    const primaryOrigin = stripTrailingSlash(envConfig.PRIMARY_ORIGIN);
-    const backupOrigin = stripTrailingSlash(envConfig.BACKUP_ORIGIN);
-    if (location.startsWith(primaryOrigin)) {
-      headers.set("location", publicOrigin + location.slice(primaryOrigin.length));
-    } else if (location.startsWith(backupOrigin)) {
-      headers.set("location", publicOrigin + location.slice(backupOrigin.length));
+    const originsToRewrite = [
+      stripTrailingSlash(envConfig.PRIMARY_ORIGIN),
+      stripTrailingSlash(envConfig.OPENSTAGE_PRIMARY_ORIGIN),
+      stripTrailingSlash(envConfig.BACKUP_ORIGIN),
+    ].filter(Boolean);
+
+    for (const origin of originsToRewrite) {
+      if (location.startsWith(origin)) {
+        headers.set("location", publicOrigin + location.slice(origin.length));
+        break;
+      }
     }
   }
 
@@ -78,11 +84,39 @@ async function fetchWithTimeout(fetchImpl, req, timeoutMs) {
   }
 }
 
+async function proxyWithFailover({
+  request,
+  primaryOrigin,
+  backupOrigin,
+  primaryLabel,
+  backupLabel,
+  timeoutMs,
+  cfg,
+  fetchImpl,
+}) {
+  if (primaryOrigin) {
+    try {
+      const primaryReq = buildProxyRequest(request, primaryOrigin);
+      const primaryResp = await fetchWithTimeout(fetchImpl, primaryReq, timeoutMs);
+      if (primaryResp.status < 500) {
+        return rewriteResponse(primaryResp, primaryLabel, cfg);
+      }
+    } catch {
+      // Primary unreachable or timed out; fall through to backup origin
+    }
+  }
+
+  const backupReq = buildProxyRequest(request, backupOrigin);
+  const backupResp = await fetchImpl(backupReq);
+  return rewriteResponse(backupResp, backupLabel, cfg);
+}
+
 export async function handleRequest(request, env = {}, fetchImpl = fetch) {
   const cfg = { ...DEFAULT_CONFIG, ...env };
   const publicOrigin = stripTrailingSlash(cfg.PUBLIC_ORIGIN);
   const primaryOrigin = stripTrailingSlash(cfg.PRIMARY_ORIGIN);
   const backupOrigin = stripTrailingSlash(cfg.BACKUP_ORIGIN);
+  const openstagePrimary = stripTrailingSlash(cfg.OPENSTAGE_PRIMARY_ORIGIN);
   const subsitePrefixes = parsePrefixes(cfg.GITHUB_SUBSITE_PREFIXES);
   const timeoutMs = Math.max(500, Number(cfg.PRIMARY_TIMEOUT_MS) || 4000);
 
@@ -102,27 +136,46 @@ export async function handleRequest(request, env = {}, fetchImpl = fetch) {
     });
   }
 
-  // 2. Proxy GitHub Pages project sub-sites (/openstage/*, /uptime/*) directly
+  // 2. /openstage/* supports independent Cloudflare Pages primary + GitHub Pages failover
+  if (
+    incomingUrl.pathname === "/openstage" ||
+    incomingUrl.pathname.startsWith("/openstage/")
+  ) {
+    if (openstagePrimary) {
+      return proxyWithFailover({
+        request,
+        primaryOrigin: openstagePrimary,
+        backupOrigin,
+        primaryLabel: "cloudflare-pages-openstage",
+        backupLabel: "github-pages-openstage-failover",
+        timeoutMs,
+        cfg,
+        fetchImpl,
+      });
+    }
+    const subsiteReq = buildProxyRequest(request, backupOrigin);
+    const subsiteResp = await fetchImpl(subsiteReq);
+    return rewriteResponse(subsiteResp, "github-pages-subsite", cfg);
+  }
+
+  // 3. Any other configured GitHub Pages project sub-sites
   if (matchesPrefix(incomingUrl.pathname, subsitePrefixes)) {
     const subsiteReq = buildProxyRequest(request, backupOrigin);
     const subsiteResp = await fetchImpl(subsiteReq);
     return rewriteResponse(subsiteResp, "github-pages-subsite", cfg);
   }
 
-  // 3. Try Primary (Cloudflare Pages); automatically fail over to Backup (GitHub Pages) on 5xx / timeout / network error
-  try {
-    const primaryReq = buildProxyRequest(request, primaryOrigin);
-    const primaryResp = await fetchWithTimeout(fetchImpl, primaryReq, timeoutMs);
-    if (primaryResp.status < 500) {
-      return rewriteResponse(primaryResp, "cloudflare-pages", cfg);
-    }
-  } catch {
-    // Primary unreachable or timed out; fall through to GitHub Pages backup
-  }
-
-  const backupReq = buildProxyRequest(request, backupOrigin);
-  const backupResp = await fetchImpl(backupReq);
-  return rewriteResponse(backupResp, "github-pages-failover", cfg);
+  // 4. Main blog: Primary Cloudflare Pages -> automatic failover to GitHub Pages
+  return proxyWithFailover({
+    request,
+    primaryOrigin,
+    backupOrigin,
+    primaryLabel: "cloudflare-pages",
+    backupLabel: "github-pages-failover",
+    timeoutMs,
+    cfg,
+    fetchImpl,
+  });
 }
 
 export default {

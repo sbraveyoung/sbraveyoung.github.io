@@ -1,38 +1,46 @@
-# 域名主备切换配置指南（腾讯云注册 + Cloudflare DNS & Worker 自动容灾）
+# 域名主备切换配置指南（腾讯云注册 + Cloudflare Pages Connect to Git & Worker 自动容灾）
 
-本方案采用 **域名留在腾讯云续费（0 转出成本）+ NS（权威域名服务器）切换至 Cloudflare 免费 DNS + Cloudflare Worker 自动主备切换**，实现：
-- **主站**：Cloudflare Pages（全球边缘加速，国内与海外访问更快）
-- **备站**：GitHub Pages（每次 `git push` 由 GitHub Actions 同步双发）
-- **容灾**：主站出现 `5xx`、超时（>4s）或不可达时，Worker 自动毫秒级回源 GitHub Pages
-- **子站点保活**：`/openstage/*` 与 `/uptime/*` 自动透明代理到 `https://sbraveyoung.github.io`，完全不断流
-
----
-
-## 第一步：在 Cloudflare 创建 Pages 项目并开通 CI 双发
-
-1. 登录 [Cloudflare Dashboard](https://dash.cloudflare.com/)：
-   - 左侧 **Workers & Pages → Create → Pages → Create using direct upload**（或直接空建项目），项目名填写 **`sbraveyoung-blog`**（与 `.github/workflows/deploy.yml` 默认值一致）。
-   - 记录右侧边栏中的 **Account ID（账号 ID）**。
-2. 创建 Cloudflare API Token（令牌）：
-   - 右上角头像 → **My Profile → API Tokens → Create Token → Edit Cloudflare Workers**（或自定义模板，勾选 **Account → Cloudflare Pages: Edit** 与 **Workers Scripts: Edit**）。
-   - 复制生成的 Token。
-3. 在 GitHub 仓库 `sbraveyoung/sbraveyoung.github.io` 添加 2 个 Secrets（密钥）：
-   - 打开 **Settings → Secrets and variables → Actions → New repository secret**：
-     - `CLOUDFLARE_API_TOKEN` = 第 2 步生成的 Token
-     - `CLOUDFLARE_ACCOUNT_ID` = 第 1 步记录的 Account ID
-4. 在 GitHub Actions 手动重跑一次 `Deploy Blog`（或下次提交），确认 **`deploy-cloudflare-pages`** 与 **`deploy-github-pages`** 双绿；访问 `https://sbraveyoung-blog.pages.dev` 确认主站可打开。
+本方案采用 **域名留在腾讯云续费 + NS（权威域名服务器）切换至 Cloudflare 免费 DNS + Cloudflare Pages 直接连接 Git 仓库 + Cloudflare Worker 自动主备切换**：
+- **主站**：Cloudflare Pages（直接 Connect to Git，**无需配置 API Token 或 GitHub Secrets**，且构建流水线与 GitHub Actions 相互独立）
+- **备站**：GitHub Pages（每次推送 `master` 自动构建部署）
+- **容灾**：主站 `5xx`、超时（>4s）或不可达时，Worker 自动毫秒级回源 GitHub Pages
+- **OpenStage 同步容灾**：支持为 `/openstage/*` 单独配置 Cloudflare Pages 主站并自动回源 GitHub Pages（`uptime` 旧监控页建议舍弃）
 
 ---
 
-## 第二步：腾讯云保留注册，仅把 NS 切换至 Cloudflare 免费 DNS
+## 第一步：在 Cloudflare Pages 直接 Connect to Git（无需上传本地文件）
 
-1. 在 Cloudflare Dashboard 点击 **Add a site（添加站点）**，输入 **`sbrave.cn`**，选择 **Free（免费版）**。
-2. Cloudflare 会自动扫描现有 DNS 记录（请核对邮箱 MX 等历史记录是否完整带入），随后给出 2 条 Cloudflare NS 地址（例如 `xxx.ns.cloudflare.com`、`yyy.ns.cloudflare.com`）。
-3. 在 Cloudflare DNS 记录中确保存在以下代理记录（橙色云朵 **Proxied**，用于触发 Worker 路由）：
-   - `A` 记录 `@` → `192.0.2.1`（Proxied，仅占位触发 Worker 拦截，实际流量全由 Worker 转发）
-   - `A` 记录 `www` → `192.0.2.1`（Proxied，由 Worker 301 重定向至 `https://sbrave.cn`）
-4. 登录 **腾讯云控制台 → 域名注册 → `sbrave.cn` → 修改 DNS 服务器**，替换为 Cloudflare 给出的 2 条 NS 地址并保存（等待约 5～30 分钟生效，期间原站点不中断）。
-5. 在 Cloudflare **SSL/TLS → Overview** 确认加密模式为 **Full (strict)**。
+1. 登录 [Cloudflare Dashboard](https://dash.cloudflare.com/) → 左侧 **Workers & Pages → Create → Pages → Connect to Git**（选择 GitHub 并授权仓库 `sbraveyoung/sbraveyoung.github.io`）。
+2. 构建参数填写：
+   - **Project name（项目名）**：`sbraveyoung-blog`（访问地址将为 `https://sbraveyoung-blog.pages.dev`）
+   - **Production branch（生产分支）**：`master`
+   - **Build command（构建命令）**：`pnpm build && pnpm verify`
+   - **Build output directory（输出目录）**：`dist`
+   - **Environment variables（环境变量）**：添加 `NODE_VERSION` = `22`（`package.json` 已声明 `packageManager: pnpm@11.10.0`，Cloudflare 会自动拉起 pnpm 11）
+3. 点击 **Save and Deploy**，等待首次构建完成并确认 `https://sbraveyoung-blog.pages.dev` 可正常打开。
+
+### （可选）让 `OpenStage` 一起享受主备容灾
+
+1. 同样在 Cloudflare Pages 点击 **Connect to Git**，选择 `sbraveyoung/openstage`：
+   - **Project name**：`sbraveyoung-openstage`
+   - **Production branch**：`main`
+   - **Build command**：`mkdir -p _cf/openstage && cp -a site/* _cf/openstage/`
+   - **Build output directory**：`_cf`
+2. 首次部署完成后，确认 `https://sbraveyoung-openstage.pages.dev/openstage/` 可正常打开。
+3. 打开本仓库 `cloudflare/failover-worker/wrangler.toml`，将 `OPENSTAGE_PRIMARY_ORIGIN` 改为 `"https://sbraveyoung-openstage.pages.dev"` 后执行第三步部署 Worker；不配置该项时 Worker 默认将 `/openstage/*` 透传至 GitHub Pages，同样不中断。
+
+---
+
+## 第二步：腾讯云保留注册，仅将 NS 切换至 Cloudflare 免费 DNS
+
+1. 在 Cloudflare Dashboard 点击 **Add a site（添加站点）**，输入 `sbrave.cn`，选择 **Free（免费版）**。
+2. 进入 Cloudflare 的 **DNS → Records（解析记录）**：
+   - 核对历史邮箱 MX 等记录是否完整带入；
+   - **如果不存在 `@` 和 `www` 的 `A` 记录，请手动添加以下两条占位记录**（必须开启橙色云朵 **Proxied**，仅用于让流量进入 Cloudflare 边缘并触发 Worker 拦截，不会真正发往 `192.0.2.1`）：
+     - Type: `A` ｜ Name: `@` ｜ IPv4 address: `192.0.2.1` ｜ Proxy status: **Proxied（橙色云朵）**
+     - Type: `A` ｜ Name: `www` ｜ IPv4 address: `192.0.2.1` ｜ Proxy status: **Proxied（橙色云朵）**
+3. 登录 **腾讯云控制台 → 域名注册 → `sbrave.cn` → 修改 DNS 服务器**，替换为 Cloudflare 给出的 2 条 NS 地址并保存（生效通常需 5～30 分钟）。
+4. 在 Cloudflare **SSL/TLS → Overview** 确认加密模式为 **Full (strict)**。
 
 ---
 
@@ -52,29 +60,28 @@ npx wrangler deploy
 
 ## 第四步：解除 GitHub Pages 的 CNAME 跳转（消除重定向环）
 
-> **重要**：只有在第三步 Worker 上线后才执行本步，确保切换全程零停机！
+> **注意**：务必在第三步 Worker 上线并验证通畅后再执行本步，保证零停机切换。
 
-1. 打开 GitHub 仓库 `sbraveyoung/sbraveyoung.github.io` → **Settings → Secrets and variables → Actions → Variables（注意是 Variables 不是 Secrets）**：
-   - 新建变量 `DISABLE_GH_PAGES_CNAME` = **`true`**。
+1. 打开 GitHub 仓库 `sbraveyoung/sbraveyoung.github.io` → **Settings → Secrets and variables → Actions → Variables**：
+   - 新建变量 `DISABLE_GH_PAGES_CNAME` = `true`。
 2. 打开 **Settings → Pages → Custom domain**：
-   - 清空 `sbrave.cn` 并保存（这样 `https://sbraveyoung.github.io/` 及 `/openstage/`、`/uptime/` 会直接返回 `200 OK`，不再 301 跳回 `sbrave.cn`）。
-3. 重新触发一次 `Deploy Blog` 工作流完成同步。
+   - 清空 `sbrave.cn` 并保存（此时 `https://sbraveyoung.github.io/` 及 `/openstage/` 会直接返回 `200 OK`，不再 301 跳回 `sbrave.cn`）。
+3. 手动重跑一次 GitHub Actions `Deploy Blog` 工作流完成同步。
 
 ---
 
-## 第五步：实测验证（4 条命令）
+## 第五步：实测验证
 
 ```bash
-# 1. 验证主站命中 Cloudflare Pages（响应头 X-Blog-Origin: cloudflare-pages）
+# 1. 验证主站命中 Cloudflare Pages（X-Blog-Origin: cloudflare-pages）
 curl -I https://sbrave.cn/
 
 # 2. 验证 www 规范跳转至主域名（301 -> https://sbrave.cn/）
 curl -I https://www.sbrave.cn/
 
-# 3. 验证子站点透明代理（响应头 X-Blog-Origin: github-pages-subsite）
+# 3. 验证 OpenStage（已接 CF Pages 时返回 cloudflare-pages-openstage，否则 github-pages-subsite）
 curl -I https://sbrave.cn/openstage/
-curl -I https://sbrave.cn/uptime/
 
-# 4. 验证备站直连可用（应急直达入口）
+# 4. 验证 GitHub Pages 备站直连可用（应急兜底入口）
 curl -I https://sbraveyoung.github.io/
 ```

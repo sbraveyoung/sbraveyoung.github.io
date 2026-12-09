@@ -6,7 +6,8 @@ const ENV = {
   PUBLIC_ORIGIN: "https://sbrave.cn",
   PRIMARY_ORIGIN: "https://sbraveyoung-blog.pages.dev",
   BACKUP_ORIGIN: "https://sbraveyoung.github.io",
-  GITHUB_SUBSITE_PREFIXES: "/openstage,/uptime",
+  OPENSTAGE_PRIMARY_ORIGIN: "",
+  GITHUB_SUBSITE_PREFIXES: "/openstage",
   PRIMARY_TIMEOUT_MS: "500",
 };
 
@@ -82,27 +83,54 @@ test("fails over to GitHub Pages when primary throws network error", async () =>
   assert.equal(res.headers.get("X-Blog-Origin"), "github-pages-failover");
 });
 
-test("proxies /openstage and /uptime sub-sites directly to GitHub Pages", async () => {
+test("proxies /openstage to GitHub Pages directly when OPENSTAGE_PRIMARY_ORIGIN is unset", async () => {
   const seen = [];
   const fakeFetch = async req => {
     seen.push(req.url);
     return new Response("subsite ok", { status: 200 });
   };
-  const r1 = await handleRequest(
+  const res = await handleRequest(
     new Request("https://sbrave.cn/openstage/docs.html"),
     ENV,
     fakeFetch
   );
-  const r2 = await handleRequest(
-    new Request("https://sbrave.cn/uptime/"),
-    ENV,
-    fakeFetch
+  assert.equal(res.headers.get("X-Blog-Origin"), "github-pages-subsite");
+  assert.deepEqual(seen, ["https://sbraveyoung.github.io/openstage/docs.html"]);
+});
+
+test("serves /openstage from Cloudflare Pages primary and fails over to GitHub Pages on 502", async () => {
+  const envWithOpenstage = {
+    ...ENV,
+    OPENSTAGE_PRIMARY_ORIGIN: "https://sbraveyoung-openstage.pages.dev",
+  };
+
+  const okRes = await handleRequest(
+    new Request("https://sbrave.cn/openstage/"),
+    envWithOpenstage,
+    async req => {
+      assert.equal(req.url, "https://sbraveyoung-openstage.pages.dev/openstage/");
+      return new Response("openstage primary", { status: 200 });
+    }
   );
-  assert.equal(r1.headers.get("X-Blog-Origin"), "github-pages-subsite");
-  assert.equal(r2.headers.get("X-Blog-Origin"), "github-pages-subsite");
+  assert.equal(okRes.headers.get("X-Blog-Origin"), "cloudflare-pages-openstage");
+
+  const seen = [];
+  const failRes = await handleRequest(
+    new Request("https://sbrave.cn/openstage/docs.html"),
+    envWithOpenstage,
+    async req => {
+      seen.push(req.url);
+      if (req.url.startsWith(envWithOpenstage.OPENSTAGE_PRIMARY_ORIGIN)) {
+        return new Response("Bad Gateway", { status: 502 });
+      }
+      return new Response("openstage backup", { status: 200 });
+    }
+  );
+  assert.equal(failRes.status, 200);
+  assert.equal(failRes.headers.get("X-Blog-Origin"), "github-pages-openstage-failover");
   assert.deepEqual(seen, [
+    "https://sbraveyoung-openstage.pages.dev/openstage/docs.html",
     "https://sbraveyoung.github.io/openstage/docs.html",
-    "https://sbraveyoung.github.io/uptime/",
   ]);
 });
 

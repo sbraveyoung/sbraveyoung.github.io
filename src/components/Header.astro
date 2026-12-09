@@ -50,9 +50,15 @@ const isActive = (path: string) => {
   >
     <a
       href={getRelativeLocaleUrl(locale, "")}
-      class="absolute py-1 text-xl leading-8 font-semibold whitespace-nowrap sm:static sm:my-auto sm:text-2xl sm:leading-none"
+      class="font-serif absolute inline-flex items-center gap-2.5 py-1 text-xl leading-8 font-bold tracking-tight whitespace-nowrap sm:static sm:my-auto sm:text-2xl sm:leading-none"
     >
-      {site.title}
+      <span
+        aria-hidden="true"
+        class="bg-accent text-accent-foreground inline-flex size-7 shrink-0 items-center justify-center rounded-md font-serif text-sm font-bold"
+      >
+        字
+      </span>
+      <span>{site.title}</span>
     </a>
     <nav
       id="nav-menu"
@@ -82,6 +88,16 @@ const isActive = (path: string) => {
             }}
           >
             {t.nav.posts}
+          </a>
+        </li>
+        <li class="col-span-2">
+          <a
+            href={getRelativeLocaleUrl(locale, "series")}
+            class:list={{
+              "active-nav": isActive("/series"),
+            }}
+          >
+            {t.nav.series}
           </a>
         </li>
         <li class="col-span-2">

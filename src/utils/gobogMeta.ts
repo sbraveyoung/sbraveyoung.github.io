@@ -75,9 +75,18 @@ export function getPostGroup(
   return "";
 }
 
+function extractLeadingNumber(post: CollectionEntry<"posts">): number | null {
+  const base = post.filePath?.split("/").pop() ?? post.id ?? "";
+  const m = base.match(/^(\d+)(?:[-_.\s]|$)/);
+  if (m) return Number(m[1]);
+  const titleMatch = post.data.title.match(/(?:^|\s)(\d{2})\s*[·.:：-]/);
+  return titleMatch ? Number(titleMatch[1]) : null;
+}
+
 /**
  * Returns visible posts belonging to the same series (`group`),
- * sorted by numeric `order` ascending (when present), then `create_time` ascending.
+ * sorted by numeric `order` ascending (when present), then leading chapter number,
+ * then `create_time` ascending.
  */
 export function getSeriesPosts(
   posts: CollectionEntry<"posts">[],
@@ -94,6 +103,13 @@ export function getSeriesPosts(
         return a.data.order! - b.data.order!;
       }
       if (aHasOrder !== bHasOrder) return aHasOrder ? -1 : 1;
+
+      const aNum = extractLeadingNumber(a);
+      const bNum = extractLeadingNumber(b);
+      if (aNum !== null && bNum !== null && aNum !== bNum) {
+        return aNum - bNum;
+      }
+
       return a.data.create_time.getTime() - b.data.create_time.getTime();
     });
 }

@@ -2,6 +2,8 @@
 import type { CollectionEntry } from "astro:content";
 import { getPostUrl } from "@/utils/getPostPaths";
 import { getPostGroup } from "@/utils/gobogMeta";
+import { getSeriesUrl } from "@/utils/series";
+import { estimateReadingTime } from "@/utils/readingTime";
 import { toTransitionName } from "@/utils/toTransitionName";
 import Datetime from "./Datetime.astro";
 import AiBadge from "./AiBadge.astro";
@@ -10,7 +12,7 @@ type Props = {
   variant?: "h2" | "h3";
 } & CollectionEntry<"posts">;
 
-const { variant: Heading = "h2", id, data, filePath } = Astro.props;
+const { variant: Heading = "h2", id, data, filePath, body } = Astro.props;
 
 const {
   title,
@@ -27,8 +29,9 @@ const {
 } = data;
 
 const group = getPostGroup({ data, filePath });
-
 const postHref = getPostUrl(id, filePath, Astro.currentLocale, url);
+const seriesHref = group ? getSeriesUrl(group) : "";
+const reading = estimateReadingTime(body);
 const seriesLabel =
   group && typeof order === "number"
     ? `${group} · #${order}`
@@ -37,13 +40,15 @@ const seriesLabel =
       : group || "";
 ---
 
-<li class="my-6">
+<li
+  class="group border-border/80 hover:bg-surface -mx-3 rounded-xl border-b px-3 py-5 transition-colors duration-200 last:border-b-0 sm:-mx-4 sm:px-4"
+>
   <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
     <div class="min-w-0 flex-1">
       <div class="flex flex-wrap items-center gap-2">
         {
           pin && (
-            <span class="border-accent/50 bg-accent/10 text-accent inline-flex items-center rounded px-1.5 py-0.5 text-xs font-semibold">
+            <span class="border-amber-600/35 bg-amber-500/10 text-amber-800 dark:border-amber-400/40 dark:bg-amber-400/15 dark:text-amber-300 inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-semibold">
               置顶
             </span>
           )
@@ -51,8 +56,8 @@ const seriesLabel =
         <a
           href={postHref}
           class:list={[
-            "text-accent inline-block text-lg font-medium",
-            "decoration-dashed underline-offset-4 hover:underline",
+            "text-foreground group-hover:text-accent inline-block text-lg leading-snug font-semibold tracking-tight transition-colors",
+            "decoration-accent/60 underline-offset-4 hover:underline",
             "focus-visible:no-underline focus-visible:underline-offset-0",
           ]}
         >
@@ -62,32 +67,44 @@ const seriesLabel =
         </a>
       </div>
 
-      <div class="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+      <div
+        class="text-muted-foreground mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs sm:text-sm"
+      >
         <Datetime
           pubDatetime={create_time}
           modDatetime={updated_time}
           timezone={timezone}
         />
+        <span aria-hidden="true" class="opacity-45">·</span>
+        <span class="tabular-nums">约 {reading.minutes} 分钟阅读</span>
         {
           category && (
-            <span class="border-border bg-muted/60 text-foreground/85 inline-flex items-center rounded border px-2 py-0.5 text-xs">
+            <span class="border-border bg-surface-subtle text-foreground/85 inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium">
               {category}
             </span>
           )
         }
         {
-          seriesLabel && (
-            <span class="border-border text-muted-foreground inline-flex items-center rounded border border-dashed px-2 py-0.5 text-xs">
-              {seriesLabel}
-            </span>
-          )
+          seriesLabel &&
+            (seriesHref ? (
+              <a
+                href={seriesHref}
+                class="border-accent/25 bg-accent-soft text-accent hover:border-accent/60 inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium transition-colors"
+              >
+                {seriesLabel}
+              </a>
+            ) : (
+              <span class="border-border bg-surface-subtle text-muted-foreground inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs">
+                {seriesLabel}
+              </span>
+            ))
         }
         <AiBadge ai={ai} size="sm" />
       </div>
 
       {
         description && (
-          <p class="text-foreground/85 mt-1.5 text-sm leading-relaxed sm:text-base">
+          <p class="text-muted-foreground mt-2.5 line-clamp-2 text-sm leading-relaxed sm:text-[0.95rem]">
             {description}
           </p>
         )
@@ -100,13 +117,13 @@ const seriesLabel =
           href={postHref}
           tabindex="-1"
           aria-hidden="true"
-          class="border-border block shrink-0 overflow-hidden rounded border sm:w-36"
+          class="border-border block shrink-0 overflow-hidden rounded-xl border sm:w-40"
         >
           <img
             src={cover}
             alt={title}
             loading="lazy"
-            class="h-36 w-full object-cover transition-transform duration-200 hover:scale-105 sm:h-24"
+            class="h-36 w-full object-cover transition-transform duration-300 group-hover:scale-105 sm:h-24"
           />
         </a>
       )

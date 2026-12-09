@@ -6,7 +6,11 @@ compatibility_date = "2026-01-01"
 PUBLIC_ORIGIN = "https://sbrave.cn"
 PRIMARY_ORIGIN = "https://sbraveyoung-blog.pages.dev"
 BACKUP_ORIGIN = "https://sbraveyoung.github.io"
-GITHUB_SUBSITE_PREFIXES = "/openstage,/uptime"
+# Optional: set to "https://sbraveyoung-openstage.pages.dev" after connecting
+# sbraveyoung/openstage to Cloudflare Pages to give /openstage/* independent
+# Cloudflare Pages primary + GitHub Pages backup failover.
+OPENSTAGE_PRIMARY_ORIGIN = ""
+GITHUB_SUBSITE_PREFIXES = "/openstage"
 PRIMARY_TIMEOUT_MS = "4000"
 
 routes = [

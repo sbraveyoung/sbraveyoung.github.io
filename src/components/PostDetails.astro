@@ -8,6 +8,8 @@ import AiBadge from "@/components/AiBadge.astro";
 import Tag from "@/components/Tag.astro";
 import { getPostUrl } from "@/utils/getPostPaths";
 import { getPostGroup } from "@/utils/gobogMeta";
+import { getSeriesUrl } from "@/utils/series";
+import { estimateReadingTime } from "@/utils/readingTime";
 import { slugifyStr } from "@/utils/slugify";
 import { toTransitionName } from "@/utils/toTransitionName";
 import EditPost from "@/pages/posts/[...slug]/_components/EditPost.astro";
@@ -57,6 +59,8 @@ const {
 } = post.data;
 
 const group = getPostGroup(post);
+const seriesHref = group ? getSeriesUrl(group) : "";
+const reading = estimateReadingTime(post.body);
 
 const { Content, headings } = await render(post);
 const tocHeadings = config.features.toc && !hideToc ? headings : [];
@@ -133,19 +137,30 @@ const seriesLabel =
           </span>
         )
       }
+      <span class="text-muted-foreground text-sm tabular-nums">
+        · 约 {reading.minutes} 分钟阅读
+      </span>
       {
         category && (
-          <span class="border-border bg-muted/60 text-foreground/90 inline-flex items-center rounded border px-2 py-0.5 text-xs font-medium">
+          <span class="border-border bg-surface-subtle text-foreground/90 inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium">
             {category}
           </span>
         )
       }
       {
-        seriesLabel && (
-          <span class="border-border text-muted-foreground inline-flex items-center rounded border border-dashed px-2 py-0.5 text-xs">
-            {seriesLabel}
-          </span>
-        )
+        seriesLabel &&
+          (seriesHref ? (
+            <a
+              href={seriesHref}
+              class="border-accent/25 bg-accent-soft text-accent hover:border-accent/60 inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium transition-colors"
+            >
+              {seriesLabel}
+            </a>
+          ) : (
+            <span class="border-border bg-surface-subtle text-muted-foreground inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs">
+              {seriesLabel}
+            </span>
+          ))
       }
       <AiBadge ai={ai} size="md" />
       <EditPost {hideEditPost} {post} class="max-sm:hidden" />
@@ -168,13 +183,23 @@ const seriesLabel =
       seriesPosts.length > 1 && (
         <aside
           data-pagefind-ignore
-          class="border-border bg-muted/30 my-6 rounded-lg border border-dashed px-4 py-3 text-sm"
+          class="bg-surface border-border my-6 rounded-xl border px-5 py-4 text-sm"
         >
           <details>
             <summary class="flex cursor-pointer items-center justify-between gap-2 font-medium select-none">
               <span>
-                系列目录：{group}
-                <span class="text-muted-foreground ms-1.5 font-normal">
+                系列目录：
+                {seriesHref ? (
+                  <a
+                    href={seriesHref}
+                    class="text-accent underline-offset-4 hover:underline"
+                  >
+                    {group}
+                  </a>
+                ) : (
+                  group
+                )}
+                <span class="text-muted-foreground ms-1.5 font-normal tabular-nums">
                   （第 {currentSeriesIndex + 1} / {seriesPosts.length} 篇
                   {typeof order === "number" ? ` · 序号 #${order}` : ""}）
                 </span>
@@ -224,7 +249,7 @@ const seriesLabel =
         id="article"
         class:list={[
           "w-full",
-          "app-prose max-w-app",
+          "app-prose max-w-3xl",
           "prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg)",
         ]}
       >

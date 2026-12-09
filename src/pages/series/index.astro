@@ -1,0 +1,61 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import { getAllSeries, getSeriesUrl } from "@/utils/series";
+import config from "@/config";
+
+const posts = await getCollection("posts");
+const allSeries = getAllSeries(posts);
+---
+
+<Layout
+  title={`技术专题 | ${config.site.title}`}
+  description={`共收录 ${allSeries.length} 个体系化技术专题，涵盖 AI 工程、音视频多媒体、数据结构与算法、计算机基础。`}
+>
+  <Header />
+  <Breadcrumb />
+  <Main
+    pageTitle="技术专题"
+    pageDesc={`按主题体系整理的 ${allSeries.length} 个系列专栏，支持按章节顺序连贯阅读。`}
+  >
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      {
+        allSeries.map(series => (
+          <a
+            href={getSeriesUrl(series.name)}
+            class="group bg-surface border-border hover:border-accent/60 flex flex-col justify-between rounded-xl border p-5 transition-colors duration-200"
+          >
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <h2 class="text-foreground group-hover:text-accent text-lg font-semibold tracking-tight transition-colors">
+                  {series.name}
+                </h2>
+                <span class="bg-accent-soft text-accent shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium tabular-nums">
+                  {series.count} 篇
+                </span>
+              </div>
+              <p class="text-muted-foreground mt-2.5 text-sm leading-relaxed">
+                {series.description}
+              </p>
+            </div>
+            <div class="text-muted-foreground mt-4 flex items-center justify-between border-t border-border/60 pt-3 text-xs tabular-nums">
+              <span>
+                {series.earliestYear === series.latestYear
+                  ? `${series.latestYear} 年`
+                  : `${series.earliestYear}–${series.latestYear}`}
+              </span>
+              <span class="group-hover:text-accent font-medium transition-colors">
+                进入目录 →
+              </span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </Main>
+  <Footer />
+</Layout>
