@@ -4,7 +4,7 @@ export default defineAstroPaperConfig({
   site: {
     url: "https://sbrave.cn/",
     title: "sbraveyoung · 字里行间",
-    subtitle: "阅读 · 实践 · 思考",
+    subtitle: "阅读 · 思考 · 实践",
     description: "一个程序员的笔记本：技术拆解、踩坑总结、生活随笔。",
     author: "sbraveyoung",
     profile: "https://sbrave.cn",

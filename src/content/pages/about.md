@@ -4,8 +4,8 @@ author: sbraveyoung
 id: about
 url: /about
 create_time: "2018-06-03 23:07:05"
-updated_time: "2024-06-16 18:53:00"
-description: "sbraveyoung 的个人简介：十年音视频与后端工程实践、开源框架 BMF 经历、技术栈与联系方式。"
+updated_time: "2026-12-09 14:50:00"
+description: "sbraveyoung 的个人简介：十年音视频与后端工程实践、开源框架 BMF 经历、原生 Swift 独立工具与 AI 工程近况。"
 category: ""
 tags:
   - about
@@ -27,6 +27,12 @@ cover: ""
 - 这行没删就是还没对象，世间难寻的居家好男人，不抽烟不喝酒，洗衣做饭带娃样样精通。亲有合适的女朋友帮介绍一下？
 - 缺点：性格内敛，比较守成，拖延症晚期患者，缺乏行动力，容易陷入舒适圈；
 - 优点：细心，懂得照顾人；
+
+## 2026 近况（Now）
+
+- **独立原生工具折腾中**：用 Swift 6 与 SwiftUI 在苹果生态里做自己每天都在用的效率工具——基于 `xray-core` 的双端原生网络客户端 [**轻舟 · Qingzhou**](https://qingzhou-app.github.io/qingzhou/)，以及零第三方依赖、全程保持 SIP 开启的 macOS 多屏工作台与平铺窗口管理器 [**OpenStage**](https://sbrave.cn/openstage/)；
+- **系统梳理 AI 工程实践**：在博客持续整理 [**AI 入门到精通系列**](/series/AI%E5%85%A5%E9%97%A8%E5%88%B0%E7%B2%BE%E9%80%9A%E7%B3%BB%E5%88%97/)，把大模型、多模态、推理部署与 Agent 工程的脉络写给自己复盘，也留作备忘；
+- **简化写作发布链路**：博客刚刚告别自研静态引擎，迁移至 Astro + AstroPaper，继续保留 Obsidian 写作习惯，让注意力回到写文章本身；
 
 ## 编程知识栈
 

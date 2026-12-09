@@ -88,7 +88,7 @@ assert(
   "dist/index.html contains site title"
 );
 assert(
-  indexHtml.includes("阅读 · 实践 · 思考"),
+  indexHtml.includes("阅读 · 思考 · 实践"),
   "dist/index.html contains subtitle"
 );
 assert(

@@ -16,9 +16,9 @@ draft: false
 publish: true
 hidden: false
 private: false
-pin: false
+pin: true
 ai: true
-cover: ""
+cover: "/image/cover-blog-evolution.png"
 ---
 
 ### 写在前面

@@ -14,9 +14,9 @@ draft: false
 publish: true
 hidden: false
 private: false
-pin: false
+pin: true
 ai: false
-cover: ""
+cover: "/image/cover-go-performance.png"
 ---
 
 ### 一、缘起
